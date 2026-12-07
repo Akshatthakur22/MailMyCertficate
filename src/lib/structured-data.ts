@@ -142,7 +142,7 @@ export function buildEntityGraphJsonLd() {
           'Participant lists are not stored on the server (only names on optional verification records)',
           'Open source codebase for transparency',
         ],
-        screenshot: absoluteUrl('/og-image.png'),
+        screenshot: absoluteUrl('/og-image-v2.png'),
 
         downloadUrl: appUrl,
         inLanguage: 'en-US',

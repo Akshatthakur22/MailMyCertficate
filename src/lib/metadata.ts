@@ -61,7 +61,7 @@ export function createPageMetadata({
       siteName: SITE_NAME,
       images: [
         {
-          url: absoluteUrl('/og-image.png'),
+          url: absoluteUrl('/og-image-v2.png'),
           width: 1200,
           height: 630,
           alt: `${SITE_NAME} - Bulk Certificate Generator`,
@@ -72,7 +72,7 @@ export function createPageMetadata({
       card: 'summary_large_image',
       title: fullTitle,
       description,
-      images: [absoluteUrl('/og-image.png')],
+      images: [absoluteUrl('/og-image-v2.png')],
     },
     ...(datePublished || dateModified
       ? {

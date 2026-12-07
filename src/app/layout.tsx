@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     description: "Generate and send professional certificates in bulk. Local-first, private, and lightning fast. Created by Akshat Thakur.",
     siteName: "MailMyCertificate",
     images: [{
-      url: "/og-image.png",
+      url: "/og-image-v2.png",
       width: 1200,
       height: 630,
       alt: "MailMyCertificate - Bulk Certificate Generator | Created by Akshat Thakur"
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "MailMyCertificate | Bulk Certificate Generator",
     description: "Generate personalized certificates in bulk directly in your browser. Privacy-first, open-source. By Akshat Thakur.",
-    images: ["/og-image.png"],
+    images: ["/og-image-v2.png"],
     creator: "@akshatt66612958",
   },
   manifest: "/manifest.json",
