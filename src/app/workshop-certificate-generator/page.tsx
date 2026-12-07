@@ -31,11 +31,11 @@ export default function WorkshopCertificateGeneratorPage() {
               <strong>Answer:</strong> Use MailMyCertificate to generate personalized workshop
               participation certificates in bulk — import attendees from CSV or Google Sheets, upload
               your certificate template, build PDFs locally in your browser, and send them via Gmail.
-              Free, no account required, no limit on certificates.
+              Free, no account required, no per-certificate fees.
             </p>
             <p className="text-secondary leading-relaxed mb-8">
-              Built for workshop organizers who need to issue certificates to 10 or 1,000 attendees
-              quickly, with local PDF generation and explicit backend requests for Sheets import and Gmail delivery.
+              Built for workshop organizers who need to issue certificates quickly, to 10 attendees or
+              400 in a single batch, with local PDF generation and explicit backend requests for Sheets import and Gmail delivery.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <TrackToolCta href="/tool" entryPoint="workshop_page_hero"

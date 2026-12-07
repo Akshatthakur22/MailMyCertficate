@@ -34,7 +34,7 @@ export const CANVA_COMPARISON_FAQS = [
 export const CANVA_COMPARISON_FEATURES = [
   {
     feature: 'Bulk certificate generation',
-    mailMyCertificate: 'Yes — unlimited, one click',
+    mailMyCertificate: 'Yes — up to 400 per batch, one click',
     canva: 'No — manual edit per certificate',
   },
   {

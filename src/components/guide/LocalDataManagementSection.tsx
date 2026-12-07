@@ -33,7 +33,7 @@ export function LocalDataManagementSection() {
               <div>
                 <h2 className="text-2xl md:text-3xl font-bold text-foreground">Managing Local Data</h2>
                 <p className="mt-2 text-secondary text-sm md:text-base">
-                  Everything stays in your browser — templates, participant lists, and certificates are never uploaded.
+                  Templates, participant lists, and certificates are saved in your browser, not on our servers.
                 </p>
               </div>
             </div>
@@ -171,7 +171,7 @@ export function LocalDataManagementSection() {
               <div className="bg-accent/5 rounded-lg p-4 border-l-2 border-accent/30 mt-6">
                 <div className="flex gap-2 mb-2">
                   <Shield size={16} className="text-accent flex-shrink-0" />
-                  <div className="font-semibold text-foreground text-sm">Never uploaded</div>
+                  <div className="font-semibold text-foreground text-sm">Saved only in your browser</div>
                 </div>
                 <div className="text-sm text-secondary">
                   Generation data stays in your browser. Public Sheets imports pass through our backend, and Gmail delivery sends recipient details and certificate PDFs through our backend to Google.

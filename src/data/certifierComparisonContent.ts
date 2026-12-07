@@ -10,9 +10,9 @@ export const CERTIFIER_COMPARISON_FAQS = [
       'Yes. Certifier provides verifiable credential links, public verification portals, analytics dashboards, and enterprise LMS API integrations. MailMyCertificate focuses on fast, private, free certificate generation and delivery.',
   },
   {
-    question: 'Is MailMyCertificate really free with no limits?',
+    question: 'Is MailMyCertificate really free? Are there any limits?',
     answer:
-      'Yes. MIT-licensed, no per-certificate fees, no export caps, no account required. The only limits are Gmail API daily quotas when sending emails.',
+      'It is free: MIT-licensed, no per-certificate fees, no account required. There are two practical limits: each batch takes up to 400 rows, and emailing is subject to your Gmail account\'s daily sending quota.',
   },
   {
     question: 'Which tool is better for privacy?',
@@ -49,7 +49,7 @@ export const CERTIFIER_COMPARISON_FEATURES = [
   },
   {
     feature: 'Verification portal',
-    mailMyCertificate: 'Not yet available',
+    mailMyCertificate: 'Basic, opt-in (QR link to a public record)',
     certifier: 'Yes — public verification links',
   },
   {
@@ -64,7 +64,7 @@ export const CERTIFIER_COMPARISON_FEATURES = [
   },
   {
     feature: 'Export limits',
-    mailMyCertificate: 'None',
+    mailMyCertificate: '400 rows per batch; no total cap',
     certifier: 'Tier-dependent',
   },
 ] as const;

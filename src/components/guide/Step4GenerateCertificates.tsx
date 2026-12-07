@@ -26,7 +26,7 @@ export function Step4GenerateCertificates() {
 
                     {/* Explanation */}
                     <p className="text-lg text-secondary mb-8 max-w-2xl">
-                        Click generate and watch all your personalized PDFs appear in seconds — entirely in your browser, completely private.
+                        Click generate and watch all your personalized PDFs appear in seconds — generated entirely in your browser.
                     </p>
 
                     {/* Main Content: Left (visual) + Right (text) */}
@@ -75,7 +75,7 @@ export function Step4GenerateCertificates() {
                                 <div className="bg-accent/5 border border-accent/15 rounded-lg p-3 flex items-start gap-3">
                                     <Shield size={16} className="text-accent flex-shrink-0 mt-0.5" />
                                     <div className="text-xs text-secondary">
-                                        <span className="font-medium text-foreground">100% Private.</span> No data uploaded. All processing happens here.
+                                        <span className="font-medium text-foreground">Generated locally.</span> Your template and participant rows are not uploaded to make PDFs.
                                     </div>
                                 </div>
                             </div>
@@ -102,7 +102,7 @@ export function Step4GenerateCertificates() {
                                 <div className="flex items-start gap-3">
                                     <div className="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0"></div>
                                     <p className="text-secondary leading-relaxed text-sm">
-                                        Processing happens entirely in your browser using Web Workers—no server involvement at all.
+                                        PDFs are rendered in your browser using Web Workers, with no server involved, unless you turn on QR verification, which registers each recipient&apos;s name and certificate title.
                                     </p>
                                 </div>
                                 <div className="flex items-start gap-3">

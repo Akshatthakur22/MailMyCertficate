@@ -157,7 +157,7 @@ export default function CertificateGeneratorFromExcelPage() {
                   <tr>
                     <th scope="row" className="p-4 font-medium text-foreground text-left">Offline or private data (no sharing)</th>
                     <td className="p-4"><strong>CSV upload</strong></td>
-                    <td className="p-4">File stays on your device, no sharing required</td>
+                    <td className="p-4">File is read in your browser; no sharing required</td>
                   </tr>
                 </tbody>
               </table>

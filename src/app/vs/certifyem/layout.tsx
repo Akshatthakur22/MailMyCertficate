@@ -11,7 +11,7 @@ const PATH = '/vs/certifyem';
 export const metadata: Metadata = createPageMetadata({
   title: 'MailMyCertificate vs Certify\'em — Free Alternative',
   description:
-    'Compare MailMyCertificate and Certify\'em. No Google Workspace install, no certificate limits, no cloud upload of participant data. Free and open source.',
+    'Compare MailMyCertificate and Certify\'em. No Google Workspace install, no per-certificate fees, participant lists kept in your browser. Free and open source.',
   path: PATH,
   keywords: [...SEO_KEYWORDS.certifyemComparison],
   datePublished: PAGE_DATES['/vs/certifyem'].published,

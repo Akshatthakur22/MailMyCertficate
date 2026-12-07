@@ -223,7 +223,7 @@ export function ConnectGmailPanel({
       <div className="rounded-xl bg-gradient-to-br from-foreground/5 to-foreground/[0.02] border border-border/50 p-4 text-center">
         <p className="text-xs text-secondary leading-5">
           <span className="font-medium text-foreground">Your data stays under your control.</span>{' '}
-          MailMyCertificate only sends emails after your explicit confirmation. All processing happens securely on Google's infrastructure using your credentials.
+          MailMyCertificate only sends emails after your explicit confirmation. Each message and PDF passes through our server to Gmail and is not stored.
         </p>
       </div>
     </div>

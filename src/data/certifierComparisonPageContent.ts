@@ -2,22 +2,22 @@ export const CERTIFIER_COMPARISON_FAQS = [
   {
     question: 'Is MailMyCertificate a direct replacement for Certifier?',
     answer:
-      'For bulk PDF generation and Gmail delivery from CSV or Google Sheets — yes, if you want a free, local-first tool. Certifier offers hosted verification, analytics, and CRM integrations MailMyCertificate does not provide yet.',
+      'For bulk PDF generation and Gmail delivery from CSV or Google Sheets — yes, if you want a free, local-first tool. Certifier offers a managed verification portal, analytics, and CRM integrations that MailMyCertificate does not provide.',
   },
   {
     question: 'Which tool is better for privacy?',
     answer:
-      'MailMyCertificate generates PDFs in your browser and does not host participant rosters. Certifier is a cloud SaaS that processes data on their infrastructure — standard for hosted credential platforms.',
+      'MailMyCertificate generates PDFs in your browser and keeps participant lists there. Its server only relays Sheets imports and Gmail sends, and stores names only if you turn on QR verification. Certifier is a cloud SaaS that processes data on their infrastructure — standard for hosted credential platforms.',
   },
   {
     question: 'Does Certifier have a free tier?',
     answer:
-      'Certifier offers a limited free tier (historically around 250 certificates). MailMyCertificate has no artificial export limits on generation; Gmail sending follows Google quotas.',
+      'Certifier offers a limited free tier (historically around 250 certificates). MailMyCertificate has no per-certificate fees and no cap on total certificates (up to 400 rows per batch); Gmail sending follows Google quotas.',
   },
   {
     question: 'Can MailMyCertificate verify certificates with QR codes?',
     answer:
-      'Not today. Certifier and similar platforms focus on verifiable digital credentials. MailMyCertificate focuses on fast, private bulk delivery for event organizers.',
+      'Yes, in a basic form. If you turn on the public verification URL for a QR field, each certificate gets a link that confirms the recipient name, certificate title and issue date. Certifier and similar platforms offer fuller credential management, such as recipient profiles, revocation workflows and analytics.',
   },
   {
     question: 'Which should hackathon organizers choose?',

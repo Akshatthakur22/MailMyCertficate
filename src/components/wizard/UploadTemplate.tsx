@@ -163,7 +163,7 @@ export function UploadTemplate() {
 
                     {/* Trust indicator */}
                     <div className="text-[11px] text-secondary/80 bg-muted/40 border border-border/50 rounded-lg px-3 py-1.5 max-w-md mx-auto">
-                        🛡 Stored locally in your browser (IndexedDB) • Zero cloud tracking
+                        🛡 Stored locally in your browser (IndexedDB)
                     </div>
 
                     {/* Navigation buttons */}

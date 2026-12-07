@@ -12,7 +12,7 @@ export const CERTIFYEM_COMPARISON_FAQS = [
   {
     question: 'Is MailMyCertificate free compared to Certify\'em?',
     answer:
-      'MailMyCertificate is MIT-licensed and completely free with no certificate cap. Certify\'em has a free tier with limits — paid plans are required for higher certificate volumes.',
+      'MailMyCertificate is MIT-licensed and completely free, with no per-certificate fees and no cap on total certificates (each batch takes up to 400 rows). Certify\'em has a free tier with limits — paid plans are required for higher certificate volumes.',
   },
   {
     question: 'Does MailMyCertificate require a Google Workspace account?',
@@ -74,7 +74,7 @@ export const CERTIFYEM_COMPARISON_FEATURES = [
   },
   {
     feature: 'Export limits',
-    mailMyCertificate: 'None',
+    mailMyCertificate: '400 rows per batch; no total cap',
     certifyem: 'Tier-dependent',
   },
 ] as const;

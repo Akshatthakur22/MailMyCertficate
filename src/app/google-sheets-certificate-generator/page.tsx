@@ -190,7 +190,7 @@ export default function GoogleSheetsCertificateGeneratorPage() {
                       Private or frequently updated data
                     </th>
                     <td className="p-4"><Link href="/certificate-generator-from-excel" className="text-accent hover:underline">CSV/Excel workflow</Link></td>
-                    <td className="p-4">No sharing required; stays on your device</td>
+                    <td className="p-4">No sharing required; the file is read in your browser</td>
                   </tr>
                 </tbody>
               </table>

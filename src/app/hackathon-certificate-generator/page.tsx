@@ -128,7 +128,7 @@ export default function HackathonCertificateGeneratorPage() {
                 <tbody className="text-secondary">
                   <tr className="border-b border-border/50 bg-accent/5">
                     <th scope="row" className="p-4 font-semibold text-foreground text-left">MailMyCertificate</th>
-                    <td className="p-4"><Check size={16} className="inline text-green-700" aria-hidden="true" /> Unlimited, local</td>
+                    <td className="p-4"><Check size={16} className="inline text-green-700" aria-hidden="true" /> Local, 400 rows per batch</td>
                     <td className="p-4">Local generation; Sheets import and Gmail delivery use backend requests</td>
                     <td className="p-4">Free (MIT)</td>
                   </tr>
@@ -202,7 +202,7 @@ export default function HackathonCertificateGeneratorPage() {
               Most hackathons need at least three variants: participation for everyone, placement for
               the top teams, and recognition for mentors and judges. Keep one spreadsheet as the
               source of truth, filter it by role, and run a batch per template. Because generation is
-              local and unlimited, running four small batches costs nothing beyond the few minutes of
+              local and free, running four small batches costs nothing beyond the few minutes of
               repeating the field placement step. Mentors and judges are worth remembering — they are
               usually the people you will want to invite back next year.
             </p>

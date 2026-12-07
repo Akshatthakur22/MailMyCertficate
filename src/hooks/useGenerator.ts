@@ -11,6 +11,7 @@ import type { GenerationMethod } from '@/lib/analytics';
 import { CertificateWorkerPool } from '@/core/worker/workerPool';
 import { renderSingleCertificate } from '@/core/engine/pdfRenderer';
 import { registerCertificates } from '@/services/verificationService';
+import { getVerificationUrl } from '@/config/site';
 
 export function useGenerator() {
     const [isGenerating, setIsGenerating] = useState(false);
@@ -147,10 +148,22 @@ export function useGenerator() {
 
             const storeState = useAppStore.getState();
             let verificationIds = storeState.verificationIds;
-            if (storeState.verificationEnabled) {
-                const hasVerificationQr = fields.some(
-                    (field) => field.type === 'qr' && field.pattern?.includes('{{CERTIFICATE_ID}}'),
+            const hasVerificationQr = fields.some(
+                (field) => field.type === 'qr' && field.pattern?.includes('{{CERTIFICATE_ID}}'),
+            );
+            const shouldPublishVerification = storeState.verificationEnabled;
+            // A QR pointing at our verification page needs a registered ID. With verification
+            // off the renderer would silently drop that QR, so ask the organizer to choose.
+            const verificationPagePrefix = `${getVerificationUrl()}/certificate/`;
+            const hasOwnVerificationQr = fields.some(
+                (field) => field.type === 'qr' && field.pattern?.startsWith(verificationPagePrefix),
+            );
+            if (hasOwnVerificationQr && !shouldPublishVerification) {
+                throw new Error(
+                    'Your QR code links to a public verification page, but verification is off. Select the QR code and turn on "Enable public certificate verification" (this publishes each recipient\'s name, certificate title and issue date), or change or remove the QR code.',
                 );
+            }
+            if (shouldPublishVerification) {
                 if (!hasVerificationQr) {
                     throw new Error('Enable the default public verification URL on a QR field before generating.');
                 }
@@ -160,7 +173,9 @@ export function useGenerator() {
                 const certificateTitle =
                     fields.find((field) => field.type === 'text' && !Object.keys(rows[0]?.data || {}).includes(field.columnName))?.columnName ||
                     'Certificate of Achievement';
-                const missingRegistrations = rows.filter((row) => !verificationIds[String(row.id)]);
+                const missingRegistrations = rows.filter(
+                    (row) => !verificationIds[`${sessionId}:${row.id}`],
+                );
 
                 if (missingRegistrations.length > 0) {
                     const newIds = await registerCertificates(
@@ -217,10 +232,10 @@ export function useGenerator() {
                     const r = pendingRows[i];
                     const rowId = Number(r.id) || (i + 1);
                     try {
-                        const renderData = storeState.verificationEnabled
+                        const renderData = shouldPublishVerification
                             ? {
                                 ...r.data,
-                                CERTIFICATE_ID: verificationIds[String(r.id)] || '',
+                                CERTIFICATE_ID: verificationIds[`${sessionId}:${r.id}`] || '',
                             }
                             : r.data;
                         const pdfBytes = await renderSingleCertificate({

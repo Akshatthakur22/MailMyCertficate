@@ -485,6 +485,7 @@ _FRONTEND_ALLOWED_EVENTS = {
 }
 
 @app.route('/api/analytics/event', methods=['POST'])
+@app.route('/analytics/event', methods=['POST'])
 def ingest_frontend_event():
     """
     Receives client-side analytics events and records them server-side.
@@ -542,6 +543,7 @@ def ingest_frontend_event():
 # ═══════════════════════════════════════════════════════════════════════════════
 
 @app.route('/api/verification/register', methods=['POST'])
+@app.route('/verification/register', methods=['POST'])
 def register_verification():
     """Register opt-in certificate metadata before client-side PDF rendering."""
     try:
@@ -578,6 +580,7 @@ def register_verification():
 
 
 @app.route('/api/verification/certificates/<certificate_id>', methods=['GET'])
+@app.route('/verification/certificates/<certificate_id>', methods=['GET'])
 def lookup_verification(certificate_id):
     """Return the public status and metadata for a certificate."""
     if not re.fullmatch(r'MMC-[A-F0-9]{10}', certificate_id or '', re.IGNORECASE):

@@ -53,7 +53,6 @@ export const SEO_KEYWORDS = {
     'mail my certificate privacy policy',
     'local first certificate data',
     'certificate generator privacy',
-    'gdpr compliant certificate tool',
     'privacy first certificate generator',
     'certificate data protection',
   ],
@@ -239,9 +238,7 @@ export const SEO_KEYWORDS = {
   forNonprofits: [
     'free certificate generator nonprofits',
     'privacy first certificate tool ngo',
-    'certificate generator no cloud upload',
     'nonprofit certificate generation',
-    'gdpr compliant certificate tool',
     'local first certificate ngo',
     'free certificate tool for organizations',
     'privacy certificate generator nonprofit',

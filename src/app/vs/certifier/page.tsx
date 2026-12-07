@@ -141,11 +141,11 @@ export default function CertifierComparisonPage() {
                 <ul className="space-y-2 text-secondary text-sm">
                   <li className="flex items-start gap-2">
                     <Check size={16} className="text-green-700 mt-0.5 shrink-0" />
-                    You need free, unlimited certificate generation
+                    You need free bulk certificate generation with no per-certificate fees
                   </li>
                   <li className="flex items-start gap-2">
                     <Check size={16} className="text-green-700 mt-0.5 shrink-0" />
-                    Privacy matters — no data upload to third parties
+                    Privacy matters — your participant list stays in your browser
                   </li>
                   <li className="flex items-start gap-2">
                     <Check size={16} className="text-green-700 mt-0.5 shrink-0" />
@@ -164,7 +164,7 @@ export default function CertifierComparisonPage() {
                 <ul className="space-y-2 text-secondary text-sm">
                   <li className="flex items-start gap-2">
                     <Check size={16} className="text-green-700 mt-0.5 shrink-0" />
-                    You need public verification portals with QR codes
+                    You need a managed credential portal with verification analytics
                   </li>
                   <li className="flex items-start gap-2">
                     <Check size={16} className="text-green-700 mt-0.5 shrink-0" />
@@ -206,9 +206,7 @@ export default function CertifierComparisonPage() {
             <p className="text-secondary leading-relaxed mb-6">
               That single distinction explains nearly every other difference. A hosted credential
               needs an account, a database holding recipient details, and a subscription to keep the
-              verification page online. A file needs none of those, which is why MailMyCertificate can
-              be free and can keep participant data on your device — but also why it cannot offer a
-              verification URL, because there is no server keeping a record to verify against.
+              verification page online. A file needs none of those, which is why MailMyCertificate can be free and keep your participant list on your device. MailMyCertificate does offer a basic, opt-in QR verification link, which stores only the recipient&apos;s name, the certificate title and the issue date, but it has no recipient profiles, revocation dashboard or verification analytics.
             </p>
             <p className="text-secondary leading-relaxed">
               So the question is not which tool is better. It is whether your certificates need to
@@ -231,8 +229,9 @@ export default function CertifierComparisonPage() {
             </h2>
             <p className="text-secondary leading-relaxed mb-6" data-speakable>
               MailMyCertificate is free at every volume. It is MIT licensed with no paid tier, no
-              per-certificate fee and no cap, because generation runs on your own device and there is
-              no infrastructure cost to recover. Certifier is commercial software with paid plans,
+              per-certificate fee and no cap on total certificates, because generation runs on your own
+              device and there is no infrastructure cost to recover. Each batch takes up to 400 rows, so
+              larger lists run as more than one batch. Certifier is commercial software with paid plans,
               which typically scale by how many credentials you issue.
             </p>
             <p className="text-secondary leading-relaxed mb-6">
@@ -273,8 +272,8 @@ export default function CertifierComparisonPage() {
             <ol className="space-y-5 list-none pl-0">
               {[
                 {
-                  q: 'Must recipients verify the certificate at a public URL?',
-                  a: 'If yes, choose a hosted platform. This is the one requirement MailMyCertificate cannot meet, and no workaround changes that.',
+                  q: 'Do you need a managed credential portal?',
+                  a: 'If yes, choose a hosted platform. MailMyCertificate\'s opt-in QR link confirms a name, title and date, but it has no recipient profiles, revocation workflow or verification analytics.',
                 },
                 {
                   q: 'Does it need to flow into an LMS, CRM or HR system automatically?',
@@ -282,7 +281,7 @@ export default function CertifierComparisonPage() {
                 },
                 {
                   q: 'Are you contractually barred from uploading participant personal data to a vendor?',
-                  a: 'If yes, choose MailMyCertificate. Participant rows stay in your browser, so there is no processor agreement to negotiate.',
+                  a: 'If yes, use MailMyCertificate with CSV import and ZIP download: that path keeps participant rows in your browser. Gmail delivery, Google Sheets import and QR verification send data through our server, so skip them or check them against your contract.',
                 },
                 {
                   q: 'Is your budget zero?',

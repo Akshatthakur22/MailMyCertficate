@@ -112,7 +112,7 @@ export function SaveSessionModal({
 
         {/* Footer note */}
         <p className="text-xs text-secondary/50 text-center mt-3">
-          Your certificates stay on your device. We never store them.
+          Your session is saved on this device. We never store your certificates.
         </p>
       </div>
     </div>

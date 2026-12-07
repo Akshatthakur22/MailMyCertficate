@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { RelatedPages } from '@/components/seo/RelatedPages';
 import { ArrowLeft, ArrowRight, Calendar, Clock } from 'lucide-react';
 
 export default function BlogPostEventCertificates() {
@@ -67,7 +68,7 @@ export default function BlogPostEventCertificates() {
               The foundation of a great certificate is a clean, professional template. You don't need to start from scratch—here are your options:
             </p>
             <ul className="space-y-3 pl-6">
-              <li><strong className="text-landing-ink">Use a template:</strong> Canva, Adobe Express, or MailMyCertificate all offer pre-built certificate templates. Start with a design that matches your event branding.</li>
+              <li><strong className="text-landing-ink">Use a template:</strong> Canva, Adobe Express, or MailMyCertificate all offer pre-built certificate templates (see our <Link href="/free-certificate-templates" className="text-landing-accent hover:underline">free certificate templates</Link>). Start with a design that matches your event branding.</li>
               <li><strong className="text-landing-ink">Customize colors and fonts:</strong> Add your organization's colors, logo, and event name. Keep the design minimal—whitespace is your friend.</li>
               <li><strong className="text-landing-ink">Add placeholders:</strong> Include spaces for the participant's name, date, signature, and any relevant details (e.g., "for completing the JavaScript Bootcamp").</li>
             </ul>
@@ -118,10 +119,10 @@ export default function BlogPostEventCertificates() {
 
             <h2 className="text-3xl font-semibold text-landing-ink pt-4">Step 4: Send Certificates to Your Participants</h2>
             <p>
-              Once generated, you can send certificates directly via Gmail:
+              Once generated, you can <Link href="/send-certificates-gmail-bulk" className="text-landing-accent hover:underline">send certificates in bulk through Gmail</Link>:
             </p>
             <ul className="space-y-3 pl-6">
-              <li><strong className="text-landing-ink">Connect your Gmail account:</strong> MailMyCertificate uses OAuth—your credentials are never stored.</li>
+              <li><strong className="text-landing-ink">Connect your Gmail account:</strong> MailMyCertificate uses Google OAuth, so it never sees your password; access tokens are kept encrypted in your session cookie.</li>
               <li><strong className="text-landing-ink">Customize the email:</strong> Add a personal message thanking participants for attending.</li>
               <li><strong className="text-landing-ink">Send in bulk:</strong> One click sends all certificates. Gmail handles delivery automatically.</li>
             </ul>
@@ -157,6 +158,8 @@ export default function BlogPostEventCertificates() {
       </section>
 
       {/* Next Post */}
+      <RelatedPages pageKey="blogEvents" />
+
       <section className="py-16 md:py-20 bg-landing-section-alt/40 border-t border-landing-rule">
         <div className="container-width max-w-3xl">
           <h3 className="text-lg font-semibold text-landing-ink mb-6">Continue Reading</h3>
@@ -166,7 +169,7 @@ export default function BlogPostEventCertificates() {
           >
             <p className="text-xs font-semibold uppercase tracking-widest text-landing-secondary">Next Article</p>
             <p className="text-xl font-semibold text-landing-ink group-hover:text-landing-accent transition-colors">
-              How to Send Certificates to 500+ Participants in Minutes
+              How to Send Certificates to Hundreds of Participants in Minutes
             </p>
             <div className="flex items-center gap-2 text-landing-accent">
               Read More <ArrowRight size={18} />

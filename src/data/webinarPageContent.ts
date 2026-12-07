@@ -12,7 +12,7 @@ export const WEBINAR_PAGE_FAQS = [
   {
     question: 'Is there a limit to how many webinar certificates I can generate?',
     answer:
-      'No. MailMyCertificate is MIT licensed and free with no certificate cap. Whether you have 50 or 5,000 webinar attendees, the tool handles it in your browser — the limit is only your device memory.',
+      'There is no cap on the total, but each batch takes up to 400 attendees. For a larger webinar, split the attendee list into files of 400 rows or fewer and run one batch per file. Generation is free and runs in your browser; emailing is also subject to your Gmail account\'s daily sending limit.',
   },
   {
     question: 'How do I send webinar certificates to all attendees at once?',

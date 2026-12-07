@@ -17,7 +17,7 @@ export const EXCEL_CSV_PAGE_FAQS = [
   {
     question: 'Is there a row limit for CSV files?',
     answer:
-      'No artificial limit. Generation runs in your browser using Web Workers, so the practical limit is your device memory. Batches of 500–1,000 rows are routine.',
+      'Yes: up to 400 rows per batch. For a longer list, split the CSV into files of 400 rows or fewer and run one batch per file. There is no cap on how many batches you run.',
   },
   {
     question: 'Can I use Google Sheets instead of uploading a CSV?',

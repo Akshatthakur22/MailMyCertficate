@@ -106,7 +106,10 @@ export const renderSingleCertificate = async ({
                 secretKey: field.verificationSecret,
             });
 
-            if (!rawPayload) continue;
+            // Do not generate a QR with unresolved template tokens. This keeps
+            // verification opt-in and prevents literal placeholders from being
+            // embedded when the user has not enabled public verification.
+            if (!rawPayload || rawPayload.includes('{{')) continue;
 
             const qrSize = field.width || 120;
             // PDF origin is bottom-left

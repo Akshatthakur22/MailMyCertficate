@@ -35,7 +35,7 @@ export default function CanvaComparisonPage() {
               <strong>Answer:</strong> Canva is the best tool for <em>designing</em> one beautiful
               certificate. MailMyCertificate is the tool for <em>automating</em> hundreds of them.
               They work best together — design in Canva, export as PNG, then bulk generate and email
-              in MailMyCertificate. Free, local, no cloud upload of participant data.
+              in MailMyCertificate. Free, and your participant list stays in your browser.
             </p>
             <p className="text-secondary leading-relaxed mb-8">
               The common frustration: you finish your Canva design and then realise you have 300 names
@@ -128,7 +128,7 @@ export default function CanvaComparisonPage() {
                   {[
                     'You have 10+ certificates to generate',
                     'You need to email certificates to each participant',
-                    'Privacy matters — no data upload to vendors',
+                    'Privacy matters — your participant list stays in your browser',
                     'Budget is zero',
                     'You already have a certificate design (from Canva or elsewhere)',
                     'You want to import from CSV or Google Sheets',

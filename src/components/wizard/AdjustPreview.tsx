@@ -299,6 +299,19 @@ export function AdjustPreview() {
         }
     }, [fields.length, templateDimensions, csvHeaders]);
 
+    // Migrate QR fields created with the old placeholder domain. This repairs the link
+    // only: publishing recipient names stays off until the organizer turns verification
+    // on themselves (useGenerator blocks generation until they choose).
+    useEffect(() => {
+        const currentFields = useAppStore.getState().fields;
+        const verificationPattern = `${getVerificationUrl()}/certificate/{{CERTIFICATE_ID}}`;
+        for (const field of currentFields) {
+            if (field.type === 'qr' && field.pattern?.includes('verify.domain.com')) {
+                updateField(field.id, { pattern: verificationPattern });
+            }
+        }
+    }, [updateField]);
+
     // Add Signature as an active asset field on canvas
     const handleAddSignatureAsset = (dataUrl: string) => {
         if (!templateDimensions) return;
@@ -342,6 +355,8 @@ export function AdjustPreview() {
             errorCorrectionLevel: 'M' as QRErrorCorrectionLevel,
         };
         addField(qrField);
+        // Adding the built-in verification QR is the user's explicit opt-in.
+        setVerificationEnabled(true);
         setSelectedFieldId(qrField.id);
         setSelectedFieldIds([qrField.id]);
         setRightPanelOpen(true);
@@ -1312,7 +1327,7 @@ export function AdjustPreview() {
                                                         Enable public certificate verification
                                                     </span>
                                                     <span className="block mt-0.5 text-[10px] leading-relaxed text-secondary">
-                                                        Adds a unique verification link to generated certificates. Only minimal certificate details are shared.
+                                                        Adds a unique verification link to each certificate. Stores the recipient&apos;s name, certificate title and issue date on our server, viewable by anyone with the link.
                                                     </span>
                                                 </span>
                                             </label>

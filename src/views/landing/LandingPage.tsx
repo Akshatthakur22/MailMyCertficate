@@ -131,7 +131,7 @@ export default function LandingPage() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-8 md:gap-16 text-center sm:text-left">
                 {[
                   { Icon: Star, label: '$0', sub: 'No payment, ever' },
-                  { Icon: Check, label: 'Unlimited', sub: 'No certificate cap' },
+                  { Icon: Check, label: 'No total cap', sub: 'Up to 400 per batch' },
                   { Icon: Lock, label: 'No signup', sub: 'Open and start' },
                   // 3.2 — Link LICENSE directly for specificity over generic GitHub link; enables verification
                   { Icon: Github, label: 'MIT licence', sub: 'Fully open source', href: `${GITHUB_REPO_URL}/blob/main/LICENSE` },
@@ -327,7 +327,7 @@ export default function LandingPage() {
                 {/* 3.5 — Convert claim into self-verifiable challenge: highest-leverage trust move for privacy-first tool */}
                 <RevealSection className="mt-8">
                   <p className="text-sm text-landing-secondary/80 leading-relaxed">
-                    <strong>Verify it yourself:</strong> Open DevTools (F12 → Network tab), generate a certificate, and watch nothing leave your device. Or{' '}
+                    <strong>Verify it yourself:</strong> Open DevTools (F12 → Network tab), generate a certificate with QR verification off, and check that no request carries your template or participant list. Or{' '}
                     <Link href={`${GITHUB_REPO_URL}/blob/main/src/core/engine/pdfRenderer.ts`} target="_blank" rel="noopener noreferrer"
                       className="text-landing-ink font-medium hover:underline">
                       see the exact function in code →

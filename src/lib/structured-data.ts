@@ -134,14 +134,13 @@ export function buildEntityGraphJsonLd() {
           priceCurrency: 'USD',
         },
         featureList: [
-          'Client-side PDF certificate generation (no server uploads)',
-          'CSV and Google Sheets import with privacy guarantees',
+          'Client-side PDF certificate generation (templates and participant rows are not uploaded to render)',
+          'CSV import in the browser and public Google Sheets import',
           'Gmail OAuth bulk delivery integration',
           'IndexedDB session recovery and persistence',
-          'Local-first architecture (data stays on device)',
-          'No participant data collection or storage',
+          'Local-first storage: participant lists saved in the browser (IndexedDB)',
+          'Participant lists are not stored on the server (only names on optional verification records)',
           'Open source codebase for transparency',
-          'AI/ML data protection guarantees (2026 compliance)',
         ],
         screenshot: absoluteUrl('/og-image.png'),
 

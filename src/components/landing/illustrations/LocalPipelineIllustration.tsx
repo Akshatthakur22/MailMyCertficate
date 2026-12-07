@@ -159,7 +159,7 @@ export function LocalPipelineIllustration({
         <line x1="12" y1="10" x2="58" y2="48" stroke="#E07070" strokeWidth="2.5" strokeLinecap="round" opacity="0.85" />
         <line x1="58" y1="10" x2="12" y2="48" stroke="#E07070" strokeWidth="2.5" strokeLinecap="round" opacity="0.85" />
         {/* label */}
-        <text x="34" y="68" textAnchor="middle" fontSize="9" fill="#E07070" fontWeight="600" opacity="0.8">no upload</text>
+        <text x="34" y="68" textAnchor="middle" fontSize="9" fill="#E07070" fontWeight="600" opacity="0.8">not needed</text>
       </g>
 
       {/* dashed "no-path" between browser and cloud */}

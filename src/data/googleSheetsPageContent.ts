@@ -22,7 +22,7 @@ export const GOOGLE_SHEETS_PAGE_FAQS = [
   {
     question: 'How is this different from Certify’em or Certifier?',
     answer:
-      'MailMyCertificate is free, open source, and privacy-first: no account required, no per-certificate export limits, and no requirement to upload your roster to a third-party SaaS. Paid platforms may offer verification portals or LMS integrations we do not provide yet.',
+      'MailMyCertificate is free, open source, and privacy-first: no account required, no per-certificate fees, and your roster is not stored on a third-party SaaS: rows pass through our server once during import and are then kept only in your browser. Paid platforms offer fuller verification portals and LMS integrations we do not provide.',
   },
 ] as const;
 

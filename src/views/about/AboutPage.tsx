@@ -278,8 +278,8 @@ attach_pdf("john_certificate.pdf")`}
                     body: 'Imported CSV and Google Sheets data persists locally through Dexie, which is what lets you close the tab mid-batch and pick the session back up. Clearing your browser storage deletes it permanently, because there is no server-side copy to restore from.',
                   },
                   {
-                    heading: 'The backend only touches email at send time',
-                    body: 'A small Flask API on Vercel handles the Gmail OAuth exchange and send call. It requests gmail.send plus OpenID and profile/email scopes to identify the connected account; it cannot read your inbox or contacts. It receives the message and attachment when you send, and the backend analytics database records the connected account email alongside usage aggregates.',
+                    heading: 'The backend handles Sheets import, email and optional verification',
+                    body: 'A small Flask API on Vercel does three jobs. It fetches public Google Sheets and passes the rows straight back to your browser. It handles the Gmail OAuth exchange and send call; it requests gmail.send plus OpenID and profile/email scopes to identify the connected account; it cannot read your inbox or contacts. It receives the message and attachment when you send, and the backend analytics database records the connected account email alongside usage aggregates. If you turn on QR verification, it stores the recipient name, certificate title and issue date so the link can be checked.',
                   },
                   {
                     heading: 'Analytics deliberately exclude participant data',

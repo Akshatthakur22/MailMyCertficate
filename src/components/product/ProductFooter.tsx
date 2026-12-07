@@ -17,7 +17,7 @@ export function ProductFooter() {
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-6 text-secondary">
               Free, open-source bulk certificate generator. Create personalized PDF certificates
-              from CSV or Google Sheets and send them via Gmail. Runs entirely in your browser.
+              from CSV or Google Sheets and send them via Gmail. PDFs are generated in your browser.
             </p>
             <Link href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer"
               className="mt-5 inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent">

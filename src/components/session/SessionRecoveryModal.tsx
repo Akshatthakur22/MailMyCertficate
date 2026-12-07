@@ -136,7 +136,7 @@ export function SessionRecoveryModal({
         </div>
 
         <p className="mt-4 text-[11px] text-center text-secondary/60 leading-relaxed">
-          Private by design — your certificates never leave this device.
+          Private by design — your session is saved only on this device.
         </p>
       </div>
     </div>

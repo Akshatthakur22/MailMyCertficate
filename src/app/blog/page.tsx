@@ -12,7 +12,7 @@ const BLOG_POSTS = [
   },
   {
     slug: 'how-to-send-certificates-to-participants',
-    title: 'How to Send Certificates to 500+ Participants in Minutes',
+    title: 'How to Send Certificates to Hundreds of Participants in Minutes',
     excerpt: 'Learn the fastest way to send bulk certificates via Gmail. Discover automation techniques, email best practices, and delivery tracking.',
     date: '2026-07-26',
     readTime: '6 min',

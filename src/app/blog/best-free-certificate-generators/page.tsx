@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { RelatedPages } from '@/components/seo/RelatedPages';
 import { ArrowLeft, ArrowRight, Calendar, Clock, Check, X } from 'lucide-react';
 
 export default function BlogPostBestGenerators() {
@@ -7,8 +8,8 @@ export default function BlogPostBestGenerators() {
       name: 'MailMyCertificate',
       price: 'Free (MIT License)',
       best_for: 'Bulk certificates + Gmail integration',
-      pros: ['No signup required', 'Open source', 'Bulk email sending', 'CSV/Google Sheets', 'Unlimited free'],
-      cons: ['Self-hosted setup required', 'No UI hosting included'],
+      pros: ['No signup required', 'Open source', 'Bulk email sending', 'CSV/Google Sheets', 'No per-certificate fees'],
+      cons: ['Up to 400 rows per batch', 'Sending limited by your Gmail daily quota'],
     },
     {
       name: 'Canva',
@@ -87,7 +88,7 @@ export default function BlogPostBestGenerators() {
                     <tr className="border-b border-landing-rule/30">
                       <td className="py-3 px-2 font-medium text-landing-ink">MailMyCertificate</td>
                       <td className="text-center py-3 px-2"><Check className="text-green-600 mx-auto" size={18} /></td>
-                      <td className="text-center py-3 px-2"><Check className="text-green-600 mx-auto" size={18} /></td>
+                      <td className="text-center py-3 px-2"><X className="text-red-400 mx-auto" size={18} /></td>
                       <td className="text-center py-3 px-2"><Check className="text-green-600 mx-auto" size={18} /></td>
                     </tr>
                     <tr className="border-b border-landing-rule/30">
@@ -155,13 +156,13 @@ export default function BlogPostBestGenerators() {
             <h3 className="text-2xl font-semibold text-landing-ink">Scenario 1: You need to send 100+ certificates</h3>
             <p className="font-semibold text-landing-accent">Winner: MailMyCertificate</p>
             <p>
-              Manual design tools like Canva and Adobe Express require you to create each certificate individually. That's 100+ repetitive clicks. MailMyCertificate handles all 100 in one automated batch. Free, open source, and designed for bulk workflows.
+              Manual design tools like Canva and Adobe Express require you to create each certificate individually. That's 100+ repetitive clicks. MailMyCertificate handles all 100 in one automated batch. Free, open source, and designed for bulk workflows. The <Link href="/guide" className="text-landing-accent hover:underline">step-by-step bulk certificate guide</Link> shows the whole flow.
             </p>
 
             <h3 className="text-2xl font-semibold text-landing-ink pt-4">Scenario 2: You're not tech-savvy and want simplicity</h3>
             <p className="font-semibold text-landing-accent">Winner: Canva</p>
             <p>
-              Canva's drag-and-drop interface is the most user-friendly. If you only need 5-10 certificates, Canva's templates let you design and download in minutes with zero learning curve.
+              Canva's drag-and-drop interface is the most user-friendly. If you only need 5-10 certificates, Canva's templates let you design and download in minutes with zero learning curve. Already have a Canva design and a long name list? You can <Link href="/canva-certificate-alternative" className="text-landing-accent hover:underline">bulk-generate certificates from your Canva design</Link>.
             </p>
 
             <h3 className="text-2xl font-semibold text-landing-ink pt-4">Scenario 3: You want professional-grade design</h3>
@@ -183,7 +184,7 @@ export default function BlogPostBestGenerators() {
                 Use <strong>MailMyCertificate</strong>. It's free, open source, requires no credit card, and handles bulk workflows that other tools simply don't support. Your participants get beautiful PDFs, you spend 5 minutes instead of 5 hours, and you control the entire process.
               </p>
               <p className="text-sm text-landing-secondary">
-                For small batches (under 5 certificates) or design-focused needs, Canva and Adobe Express are excellent. For enterprise credentialing, Credly is the specialist tool.
+                For small batches (under 5 certificates) or design-focused needs, Canva and Adobe Express are excellent. For enterprise credentialing, Credly is the specialist tool. If you are weighing a hosted credential platform, read our <Link href="/vs/certifier" className="text-landing-accent hover:underline">comparison with Certifier</Link>.
               </p>
             </div>
 
@@ -202,6 +203,8 @@ export default function BlogPostBestGenerators() {
       </section>
 
       {/* CTA */}
+      <RelatedPages pageKey="blogBest" />
+
       <section className="py-16 md:py-20 bg-landing-section-alt/40 border-t border-landing-rule">
         <div className="container-width max-w-3xl">
           <h3 className="text-lg font-semibold text-landing-ink mb-6">Back to Blog</h3>

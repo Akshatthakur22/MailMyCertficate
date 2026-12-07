@@ -17,7 +17,7 @@ export const CANVA_ALTERNATIVE_FAQS = [
   {
     question: 'Is this free compared to Canva Pro exports?',
     answer:
-      'MailMyCertificate is free and open source with no artificial export limits. Canva may limit bulk downloads on free tiers.',
+      'MailMyCertificate is free and open source, with no per-certificate fees and up to 400 certificates per batch. Canva may limit bulk downloads on free tiers.',
   },
   {
     question: 'Where is participant data processed?',

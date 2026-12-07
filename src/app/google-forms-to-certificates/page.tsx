@@ -136,7 +136,7 @@ export default function GoogleFormsToCertificatesPage() {
                       Private or offline data
                     </th>
                     <td className="p-4"><Link href="/certificate-generator-from-excel" className="text-accent hover:underline">CSV/Excel workflow</Link></td>
-                    <td className="p-4">No sharing required; stays on your device</td>
+                    <td className="p-4">No sharing required; the file is read in your browser</td>
                   </tr>
                 </tbody>
               </table>
@@ -177,7 +177,7 @@ export default function GoogleFormsToCertificatesPage() {
                   </tr>
                   <tr>
                     <th scope="row" className="p-4 font-medium text-foreground">Export limits</th>
-                    <td className="p-4">No artificial caps</td>
+                    <td className="p-4">400 rows per batch; no total cap</td>
                     <td className="p-4">Often freemium tiers</td>
                   </tr>
                 </tbody>

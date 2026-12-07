@@ -7,7 +7,7 @@ export const WORKSHOP_PAGE_FAQS = [
   {
     question: 'Is MailMyCertificate free for workshops?',
     answer:
-      'Yes — completely free, MIT licensed, no account required, no certificate limit. Whether you have 10 or 1,000 workshop attendees, the cost is zero.',
+      'Yes — completely free, MIT licensed, no account required, and no per-certificate fees. Each batch takes up to 400 attendees, which covers most workshops in a single run; larger events run more than one batch, still at zero cost.',
   },
   {
     question: 'Can I send workshop certificates directly to attendees by email?',

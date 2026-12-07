@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { RelatedPages } from '@/components/seo/RelatedPages';
 import { ArrowLeft, ArrowRight, Calendar, Clock } from 'lucide-react';
 
 export default function BlogPostSendCertificates() {
@@ -16,7 +17,7 @@ export default function BlogPostSendCertificates() {
               Tutorial
             </span>
             <h1 className="text-4xl md:text-5xl font-semibold text-landing-ink leading-tight">
-              How to Send Certificates to 500+ Participants in Minutes
+              How to Send Certificates to Hundreds of Participants in Minutes
             </h1>
             <div className="flex gap-6 text-sm text-landing-secondary pt-4 border-t border-landing-rule">
               <span className="flex items-center gap-2">
@@ -37,13 +38,13 @@ export default function BlogPostSendCertificates() {
         <div className="container-width max-w-3xl prose prose-sm md:prose-base max-w-none">
           <article className="space-y-8 text-landing-secondary">
             <p className="text-lg leading-relaxed text-landing-ink font-medium">
-              Sending 500+ certificates individually would take weeks. Discover the fastest, most reliable ways to deliver certificates in bulk using automation, email templates, and smart tools.
+              Sending hundreds of certificates one at a time would take days. Discover the fastest, most reliable ways to deliver certificates in bulk using automation, email templates, and smart tools.
             </p>
 
             <div className="bg-landing-section-alt/40 border border-landing-rule/30 rounded-lg p-6 md:p-8">
               <h3 className="text-xl font-semibold text-landing-ink mb-4">Why Bulk Sending Matters</h3>
               <p>
-                The difference between manually sending 500 emails vs. bulk sending:
+                The difference between manually sending 400 emails vs. bulk sending:
               </p>
               <ul className="mt-4 space-y-2">
                 <li className="flex gap-3">
@@ -65,10 +66,10 @@ export default function BlogPostSendCertificates() {
             <h3 className="text-2xl font-semibold text-landing-ink">How It Works</h3>
             <ol className="space-y-3 pl-6 list-decimal">
               <li><strong className="text-landing-ink">Upload your certificates:</strong> Generated PDFs from MailMyCertificate or your tool of choice</li>
-              <li><strong className="text-landing-ink">Import recipient list:</strong> CSV or Google Sheet with names and email addresses</li>
+              <li><strong className="text-landing-ink">Import recipient list:</strong> CSV or Google Sheet with names and email addresses (or <Link href="/google-forms-to-certificates" className="text-landing-accent hover:underline">Google Forms responses</Link>)</li>
               <li><strong className="text-landing-ink">Connect Gmail:</strong> Authorize the sending account (your organization's email)</li>
               <li><strong className="text-landing-ink">Customize email:</strong> Add a personal subject line and message</li>
-              <li><strong className="text-landing-ink">Click Send:</strong> All 500+ certificates go out automatically</li>
+              <li><strong className="text-landing-ink">Click Send:</strong> Every certificate in the batch (up to 400) goes out automatically</li>
             </ol>
 
             <p>
@@ -86,7 +87,9 @@ export default function BlogPostSendCertificates() {
             <div className="bg-landing-section-alt/40 border border-landing-rule/30 rounded-lg p-6 md:p-8 my-8">
               <h3 className="text-lg font-semibold text-landing-ink mb-3">⚡ Gmail Rate Limits</h3>
               <p>
-                Gmail allows up to 500 emails per day per user. For larger batches (1000+), spread sends across multiple days or use a business email account with higher limits.
+                Gmail caps how many emails each account can send per day, and a free personal account gets a lower allowance than Google Workspace. Check{' '}
+                <a href="https://support.google.com/mail/answer/22839" target="_blank" rel="noopener noreferrer nofollow" className="text-landing-accent hover:underline">Google&apos;s sending limits</a>{' '}
+                for current figures, and spread larger lists across days.
               </p>
             </div>
 
@@ -97,7 +100,7 @@ export default function BlogPostSendCertificates() {
             <ul className="space-y-3 pl-6">
               <li><strong className="text-landing-ink">SendGrid:</strong> Transactional email service, 100 free emails/day, then paid plans</li>
               <li><strong className="text-landing-ink">Mailgun:</strong> Developer-friendly, great for custom integrations</li>
-              <li><strong className="text-landing-ink">Benefit:</strong> Unlimited sending, detailed delivery tracking, bounce handling</li>
+              <li><strong className="text-landing-ink">Benefit:</strong> Higher sending volumes on paid plans, detailed delivery tracking, bounce handling</li>
             </ul>
 
             <h2 className="text-3xl font-semibold text-landing-ink pt-4">Best Practices for Bulk Email</h2>
@@ -141,7 +144,7 @@ export default function BlogPostSendCertificates() {
             <ul className="space-y-3 pl-6">
               <li><strong className="text-landing-ink">❌ Wrong email address:</strong> Always verify recipient emails before sending</li>
               <li><strong className="text-landing-ink">❌ Generic subject:</strong> Low open rates if it looks like spam</li>
-              <li><strong className="text-landing-ink">❌ Sending all at once:</strong> May hit Gmail rate limits; spread across days if 500+</li>
+              <li><strong className="text-landing-ink">❌ Sending all at once:</strong> May hit Gmail&apos;s daily limit; spread large lists across days</li>
               <li><strong className="text-landing-ink">❌ Forgetting attachments:</strong> Test with one recipient first</li>
               <li><strong className="text-landing-ink">❌ No follow-up:</strong> Some emails may bounce—have a backup plan</li>
             </ul>
@@ -161,6 +164,8 @@ export default function BlogPostSendCertificates() {
       </section>
 
       {/* Next Post */}
+      <RelatedPages pageKey="blogSending" />
+
       <section className="py-16 md:py-20 bg-landing-section-alt/40 border-t border-landing-rule">
         <div className="container-width max-w-3xl">
           <h3 className="text-lg font-semibold text-landing-ink mb-6">Continue Reading</h3>

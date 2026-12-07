@@ -33,8 +33,7 @@ export default function CertifyemComparisonPage() {
             </h1>
             <p className="text-lg md:text-xl text-secondary leading-relaxed mb-4">
               <strong>Answer:</strong> MailMyCertificate is a free, open-source, standalone alternative
-              to Certify&apos;em. No Google Workspace Marketplace installation required, no certificate
-              export limits, and PDF generation happens locally in your browser. Public Sheets imports
+              to Certify&apos;em. No Google Workspace Marketplace installation required, no per-certificate fees, and PDF generation happens locally in your browser. Public Sheets imports
               use our backend, and Gmail delivery sends each message and attachment through our API to Google.
             </p>
             <p className="text-secondary leading-relaxed mb-8">
@@ -64,8 +63,7 @@ export default function CertifyemComparisonPage() {
             </h2>
             <p className="text-secondary mb-8 max-w-3xl" data-speakable>
               The core difference: Certify&apos;em is a Google Forms add-on that runs inside Google&apos;s
-              infrastructure. MailMyCertificate is a standalone browser tool with no installation and
-              no cloud processing of participant data.
+              infrastructure. MailMyCertificate is a standalone browser tool with no installation that generates certificates locally and keeps your participant list in your browser.
             </p>
             <div className="overflow-x-auto rounded-xl border border-border/60">
               <table className="w-full text-sm text-left border-collapse">
@@ -126,7 +124,7 @@ export default function CertifyemComparisonPage() {
                   {[
                     'No Google Workspace account or add-on budget',
                     'Privacy matters — participant data must stay local',
-                    'You need unlimited certificate exports for free',
+                    'You need free bulk exports with no per-certificate fees',
                     'You already have data in CSV or any spreadsheet',
                     'You want an open-source, auditable tool',
                     'You prefer sending from your own Gmail account',
@@ -164,7 +162,7 @@ export default function CertifyemComparisonPage() {
         <section className="py-16 md:py-24 bg-muted/20">
           <div className="container-width max-w-3xl text-center">
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-4">
-              No add-on. No limits. Just open and generate.
+              No add-on. No signup. Just open and generate.
             </h2>
             <TrackToolCta href="/tool" entryPoint="certifyem_comparison_footer"
               className={buttonVariants({ variant: 'primary', size: 'lg', className: 'shadow-sm' })}>

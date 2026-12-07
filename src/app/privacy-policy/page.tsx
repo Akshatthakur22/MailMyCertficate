@@ -235,7 +235,7 @@ export default function PrivacyPolicy() {
                                 </p>
 
                                 <h3 className="font-semibold text-lg mt-6 mb-3 text-foreground">
-                                    Complete Local Processing
+                                    What Happens in Your Browser
                                 </h3>
 
                                 <ul className="space-y-3 pl-5 list-disc marker:text-accent text-foreground/80">
@@ -244,8 +244,7 @@ export default function PrivacyPolicy() {
                                         your browser storage (IndexedDB).
                                     </li>
                                     <li>
-                                        CSV and Google Sheets imports are processed 100%
-                                        on the client side.
+                                        CSV files are read entirely in your browser. Public Google Sheets are fetched through our backend, and the rows are passed straight back to your browser.
                                     </li>
                                     <li>
                                         PDF generation occurs exclusively within your
@@ -273,8 +272,7 @@ export default function PrivacyPolicy() {
                                         rosters on MailMyCertificate servers.
                                     </li>
                                     <li>
-                                        We do not retain participant names, emails, or
-                                        personal information in any permanent database.
+                                        We do not retain participant email addresses or participant rows in any permanent database. The only participant data we store is what you choose to publish through optional certificate verification (see Section 6).
                                     </li>
                                     <li>
                                         We do not permanently store generated certificate PDFs.
@@ -294,8 +292,7 @@ export default function PrivacyPolicy() {
                             {/* Section 2 */}
                             <Section title="2. Information We Collect">
                                 <p>
-                                    MailMyCertificate does not intentionally collect or
-                                    sell participant information.
+                                    MailMyCertificate does not sell participant information, and does not collect it except where you turn on optional certificate verification (see Section 6).
                                 </p>
 
                                 <p>
@@ -866,9 +863,7 @@ export default function PrivacyPolicy() {
                                 <ul className="space-y-3 pl-5 list-disc marker:text-accent text-foreground/80">
                                     <li>
                                         <strong>Gmail Send Operations:</strong> When you send a
-                                        certificate email, the backend temporarily receives the
-                                        recipient address and email content to compose and transmit
-                                        the message. This data is not intentionally retained in a
+                                        certificate email, the backend temporarily receives the recipient address, email content and PDF attachment to compose and transmit the message. This data is not intentionally retained in a
                                         permanent database after the send operation completes.
                                     </li>
                                     <li>
@@ -883,6 +878,19 @@ export default function PrivacyPolicy() {
                                             <li><strong>Session lifetime:</strong> Cookie expiry follows the configured Flask permanent-session lifetime</li>
                                             <li><strong>Storage:</strong> OAuth tokens are carried in the encrypted cookie and are not intentionally written to a database, local storage, or files</li>
                                         </ul>
+                                    </li>
+                                    <li>
+                                        <strong>Certificate Verification (optional):</strong> If you
+                                        turn on the public verification URL for a QR field, our backend
+                                        stores a record for each certificate you generate: the recipient&apos;s
+                                        name, the certificate title, the issue date, an issuer label and a
+                                        random certificate ID (for example MMC-1A2B3C4D5E). Anyone with the
+                                        QR code or link can view that record at
+                                        mailmycertificate.tech/certificate/&lt;ID&gt;. Recipient email
+                                        addresses and PDF files are not stored. Records are kept until you
+                                        ask us to delete them; there is no self-service deletion yet. Turn
+                                        this on only if your recipients expect their name to be publicly
+                                        verifiable.
                                     </li>
                                     <li>
                                         <strong>Analytics Events:</strong> Usage events and aggregates
@@ -922,6 +930,11 @@ export default function PrivacyPolicy() {
                                         <strong>Clear local data:</strong> Clear your browser's
                                         IndexedDB and localStorage for mailmycertificate.tech, or
                                         use the app's "Clear Data" option.
+                                    </li>
+                                    <li>
+                                        <strong>Delete verification records:</strong> Email us the
+                                        certificate IDs (MMC-…) you want removed, and we will delete
+                                        those records from the verification database.
                                     </li>
                                     <li>
                                         <strong>Contact us:</strong> Email{' '}

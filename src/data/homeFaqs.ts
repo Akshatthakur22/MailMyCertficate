@@ -15,7 +15,7 @@ export const HOME_PAGE_FAQS = [
   {
     question: 'Is MailMyCertificate free?',
     answer:
-      'Yes, entirely. It is MIT licensed with no paid tier, no trial, no per-certificate charge and no cap on how many you generate. There is nothing to sign up for, and no payment details are ever requested.',
+      'Yes, entirely. It is MIT licensed with no paid tier, no trial, no per-certificate charge and no cap on how many you generate in total. Each batch takes up to 400 participants; for a longer list, run a second batch. There is nothing to sign up for, and no payment details are ever requested.',
   },
   {
     // 3.8 — Address AI/automation anxiety directly; names the unasked objection upfront
@@ -36,7 +36,7 @@ export const HOME_PAGE_FAQS = [
   {
     question: 'How many certificates can I generate at once?',
     answer:
-      'There is no artificial limit. Because generation happens locally, the practical ceiling is your own device memory rather than a plan tier. Batches of several hundred are routine for hackathons and workshops.',
+      'Up to 400 per batch. For a longer list, split it into batches of 400 or fewer; there is no cap on the total number of certificates.',
   },
   // 3.8 — Address implicit "what's the catch" skepticism directly; naming objection = stronger trust move
   {
