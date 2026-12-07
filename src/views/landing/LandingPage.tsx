@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { TrackToolCta } from '@/components/analytics/TrackToolCta';
 import { RevealSection } from '@/components/layout/RevealSection';
 import { ProductFooter } from '@/components/product/ProductFooter';
+import { BrandLogo } from '@/components/BrandLogo';
 import { FloatingStarWidget } from '@/components/github/FloatingStarWidget';
 import { SampleProjectLauncher } from '@/components/product/SampleProjectLauncher';
 import { GITHUB_REPO_URL } from '@/config/github';
@@ -32,9 +33,7 @@ export default function LandingPage() {
       {/* NAV */}
       <nav className="landing-nav fixed top-0 w-full z-50" aria-label="Main navigation">
         <div className="container-width h-16 flex items-center justify-between">
-          <Link href="/" className="text-lg font-semibold tracking-tight text-landing-ink hover:opacity-70 transition-opacity">
-            MailMyCertificate
-          </Link>
+          <BrandLogo priority className="landing-brand" />
           <div className="flex items-center gap-6 md:gap-8">
             <div className="hidden md:flex items-center gap-7 text-[13px] font-medium text-landing-secondary">
               <Link href="/about" className="hover:text-landing-ink transition-colors">About</Link>

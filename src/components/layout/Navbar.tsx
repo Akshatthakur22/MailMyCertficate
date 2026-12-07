@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Github } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/Button';
 import { GITHUB_REPO_URL } from '@/config/github';
+import { BrandLogo } from '@/components/BrandLogo';
 
 /**
  * Server Component — Global Navigation
@@ -14,13 +15,7 @@ export function Navbar() {
       aria-label="Main navigation"
     >
       <div className="container-width h-16 flex items-center justify-between">
-        <Link
-          href="/"
-          className="text-lg font-semibold tracking-tight text-foreground hover:opacity-70 transition-opacity"
-          aria-label="MailMyCertificate — Go to homepage"
-        >
-          MailMyCertificate
-        </Link>
+        <BrandLogo priority />
 
         <div className="flex items-center gap-6 md:gap-8">
           <div className="hidden md:flex items-center gap-7 text-[13px] font-medium text-secondary">

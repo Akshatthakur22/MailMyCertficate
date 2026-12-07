@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mailmycertificate-v3';
+const CACHE_NAME = 'mailmycertificate-v5';
 const ASSETS_TO_CACHE = [
     '/',
     '/tool',
@@ -6,7 +6,13 @@ const ASSETS_TO_CACHE = [
     '/favicon-48.png',
     '/icon-192.png',
     '/icon-512.png',
+    '/maskable-512.png',
+    '/apple-touch-icon.png',
+    '/favicon.svg',
     '/logo.png',
+    '/logo.svg',
+    '/brand-symbol.svg',
+    '/brand-wordmark.svg',
     '/next.svg',
     '/globe.svg',
     '/window.svg'

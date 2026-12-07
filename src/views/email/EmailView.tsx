@@ -15,6 +15,7 @@ import { CompletionPanel } from '@/components/email/redesign/CompletionPanel';
 import { RefreshGuardBanner } from '@/components/email/redesign/RefreshGuardBanner';
 import { EmailSkeleton } from '@/components/email/redesign/EmailSkeleton';
 import { ManageLocalDataMenu } from '@/components/session/ManageLocalDataMenu';
+import { BrandLogo } from '@/components/BrandLogo';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { OpenSourceSupportCard } from '@/components/product/OpenSourceSupportCard';
@@ -529,9 +530,7 @@ export default function EmailView() {
       {/* Top bar */}
       <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
         <div className="mx-auto flex flex-col gap-3 py-3 max-w-6xl items-start justify-between px-4 sm:h-14 sm:flex-row sm:items-center sm:px-6 lg:px-8 sm:py-0">
-          <Link href="/" className="brand-text hover:opacity-80 transition-opacity">
-            <span>Mail</span><span>My</span><span>Certificate</span>
-          </Link>
+          <BrandLogo priority />
           <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
             <ManageLocalDataMenu variant="header" />
             <div className="flex items-center gap-2 rounded-full border border-border bg-white px-3 py-1.5 text-xs font-medium">

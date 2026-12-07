@@ -16,6 +16,7 @@ import { cn } from '@/utils/cn';
 import { DesktopOnlyGuard } from '@/components/guard/DesktopOnlyGuard';
 import { PrivacyNotice } from '@/components/session/PrivacyNotice';
 import { ManageLocalDataMenu } from '@/components/session/ManageLocalDataMenu';
+import { BrandLogo } from '@/components/BrandLogo';
 
 const STEPS = ['Certificate', 'Participants', 'Design', 'Create'];
 
@@ -52,9 +53,7 @@ export default function ToolWizardView() {
         >
             <header className="border-b border-border/50 py-3.5 bg-white/80 backdrop-blur-md shrink-0 z-50 sticky top-0">
                 <div className="container-width flex items-center justify-between gap-4">
-                    <Link href="/" className="brand-text hover:opacity-80 transition-opacity shrink-0">
-                        <span>Mail</span><span>My</span><span>Certificate</span>
-                    </Link>
+                    <BrandLogo priority />
                     <div className="flex-1 min-w-0">
                         <SessionStatus variant="compact" className="justify-center" />
                     </div>

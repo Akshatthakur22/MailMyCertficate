@@ -148,6 +148,7 @@ Send one follow-up after about a week, then stop. Log replies in §5, including 
 - Each week it checks site health, searches for new mentions and re-checks known links. It also checks whether targets A–C have added you.
 - It writes a dated report with draft requests to the Claude Doc "MailMyCertificate: weekly link & mention check". It never sends anything.
 - It can't read this repo (GitHub isn't connected to the Claude account), so its baseline is copied into its prompt. Its own doc carries the state from week to week.
+- **Not working yet (test run 2026-12-07):** the cloud environment ("Default") blocks outbound network, so it couldn't open any page. Set that environment's network access to full on claude.ai/code. The prompt has since been updated to find the Claude Docs tools through ToolSearch, because `ListConnectors` returned nothing.
 
 **Pass value to money pages: done 2026-12-07.**
 - Each blog post now has 5–9 contextual links plus a 6-card "Keep reading" block (`RelatedPages`).

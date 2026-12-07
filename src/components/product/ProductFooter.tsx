@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Github, Shield } from 'lucide-react';
 import { GITHUB_REPO_URL } from '@/config/github';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export function ProductFooter() {
   return (
@@ -12,9 +13,7 @@ export function ProductFooter() {
 
           {/* Brand column */}
           <div>
-            <Link href="/" className="text-lg font-semibold tracking-tight text-foreground hover:opacity-70 transition-opacity">
-              MailMyCertificate
-            </Link>
+            <BrandLogo />
             <p className="mt-4 max-w-sm text-sm leading-6 text-secondary">
               Free, open-source bulk certificate generator. Create personalized PDF certificates
               from CSV or Google Sheets and send them via Gmail. PDFs are generated in your browser.

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { cn } from '@/utils/cn';
+import { BrandLogo } from '@/components/BrandLogo';
 
 interface ContentLayoutProps {
     title: string;
@@ -22,9 +23,7 @@ export function ContentLayout({ title, subtitle, children, className }: ContentL
             {/* Navigation */}
             <nav className="h-20 flex items-center border-b border-border/40 bg-background/50 backdrop-blur-xl sticky top-0 z-50">
                 <div className="container-width flex justify-center items-center">
-                    <Link href="/" className="brand-text hover:opacity-80 transition-opacity">
-                        <span>Mail</span><span>My</span><span>Certificate</span>
-                    </Link>
+                    <BrandLogo priority />
                 </div>
             </nav>
 

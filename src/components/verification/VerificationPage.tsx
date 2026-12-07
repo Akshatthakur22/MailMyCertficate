@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { BrandLogo } from '@/components/BrandLogo';
 import type { ReactNode } from 'react';
 import { CheckCircle2, Loader2, ShieldCheck, XCircle } from 'lucide-react';
 import { getVerificationCertificate, type VerificationRecord } from '@/services/verificationService';
@@ -34,11 +35,7 @@ export function VerificationPage({ certificateId }: VerificationPageProps) {
         <main className="min-h-screen bg-[#fafafa] px-4 py-10 text-foreground sm:py-16">
             <div className="mx-auto w-full max-w-xl">
                 <div className="mb-8 text-center">
-                    <p className="text-sm font-bold tracking-tight">
-                        <span className="text-foreground">Mail</span>
-                        <span className="text-accent">My</span>
-                        <span className="text-foreground">Certificate</span>
-                    </p>
+                    <BrandLogo priority className="mx-auto" />
                     <p className="mt-2 text-xs text-secondary">Public certificate verification</p>
                 </div>
 

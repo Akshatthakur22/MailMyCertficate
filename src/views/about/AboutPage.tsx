@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { RevealSection } from '@/components/layout/RevealSection';
+import { BrandLogo } from '@/components/BrandLogo';
 import { ProductFooter } from '@/components/product/ProductFooter';
 import { LastUpdated } from '@/components/seo/LastUpdated';
 import { RelatedPages } from '@/components/seo/RelatedPages';
@@ -23,11 +24,7 @@ export default function AboutPage() {
     <div className="flex flex-col min-h-screen bg-background font-sans">
       <nav className="fixed top-0 w-full z-50 border-b border-border/60 bg-background/70 backdrop-blur-xl">
         <div className="container-width flex flex-col gap-3 py-3 sm:h-16 sm:flex-row sm:items-center sm:justify-between sm:py-0">
-          <Link href="/" className="brand-text hover:opacity-80 transition-opacity">
-            <span>Mail</span>
-            <span>My</span>
-            <span>Certificate</span>
-          </Link>
+          <BrandLogo priority />
 
           <div className="flex items-center justify-between gap-3 flex-wrap sm:justify-end">
             <div className="hidden md:flex items-center gap-6 text-sm font-bold text-secondary">

@@ -5,6 +5,7 @@ import { AnalyticsTracker } from "@/components/analytics/AnalyticsProvider";
 import { GoogleTagManager, GoogleTagManagerNoscript } from "@/components/analytics/GoogleTagManager";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { GlobalStructuredData } from "@/components/seo/GlobalStructuredData";
+import { InitialBrandIntro } from "@/components/InitialBrandIntro";
 import { absoluteUrl } from "@/config/site";
 import { getGoogleSiteVerification, getRootMetadataBase } from "@/lib/metadata";
 import { SEO_KEYWORDS } from "@/lib/seo-keywords";
@@ -56,11 +57,13 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   icons: {
     icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "48x48" },
       { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
-    apple: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
-    shortcut: "/favicon-48.png",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/favicon.ico",
   },
   alternates: {
     canonical: "/",
@@ -82,12 +85,14 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <meta name="theme-color" content="#2D6A4F" />
-        <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
-        <link rel="apple-touch-icon" href="/icon-192.png" sizes="192x192" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
       </head>
 
 
       <body className={`${inter.variable} antialiased`}>
+        <InitialBrandIntro />
         <GoogleTagManagerNoscript />
         <GlobalStructuredData />
         <GoogleTagManager />

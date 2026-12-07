@@ -3,6 +3,7 @@ import { Github } from 'lucide-react';
 import { TrackToolCta } from '@/components/analytics/TrackToolCta';
 import { buttonVariants } from '@/components/ui/Button';
 import { GITHUB_REPO_URL } from '@/config/github';
+import { BrandLogo } from '@/components/BrandLogo';
 
 interface ProductNavProps {
   active?: 'home' | 'about' | 'guide' | 'contact' | 'settings';
@@ -23,9 +24,7 @@ export function ProductNav({ active, compact = false }: ProductNavProps) {
       aria-label="Main navigation"
     >
       <div className="container-width flex flex-col gap-3 py-3 sm:min-h-16 sm:flex-row sm:items-center sm:justify-between sm:py-0">
-        <Link href="/" className="brand-text hover:opacity-80 transition-opacity" aria-label="MailMyCertificate home">
-          <span>Mail</span><span>My</span><span>Certificate</span>
-        </Link>
+        <BrandLogo priority />
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end">
           {!compact && (
