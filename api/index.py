@@ -317,6 +317,7 @@ def require_admin(f):
 # ═══════════════════════════════════════════════════════════════════════════════
 
 @app.route('/api/admin/auth/login', methods=['POST'])
+@app.route('/admin/auth/login', methods=['POST'])
 def admin_login():
     """Server-side admin login. Returns session cookie on success."""
     import time
@@ -360,6 +361,7 @@ def admin_login():
 
 
 @app.route('/api/admin/auth/status', methods=['GET'])
+@app.route('/admin/auth/status', methods=['GET'])
 def admin_auth_status():
     """Check if the current session has admin access."""
     import time
@@ -381,6 +383,7 @@ def admin_auth_status():
 
 
 @app.route('/api/admin/auth/logout', methods=['POST'])
+@app.route('/admin/auth/logout', methods=['POST'])
 def admin_logout():
     session.pop('admin_authenticated', None)
     session.pop('admin_authenticated_at', None)
@@ -392,6 +395,7 @@ def admin_logout():
 # ═══════════════════════════════════════════════════════════════════════════════
 
 @app.route('/api/admin/overview', methods=['GET'])
+@app.route('/admin/overview', methods=['GET'])
 @require_admin
 def admin_overview():
     """
@@ -414,6 +418,7 @@ def admin_overview():
 
 
 @app.route('/api/admin/trends', methods=['GET'])
+@app.route('/admin/trends', methods=['GET'])
 @require_admin
 def admin_trends():
     """Daily trend data for charts. Query param: days = 7 | 30 | 90"""
@@ -426,6 +431,7 @@ def admin_trends():
 
 
 @app.route('/api/admin/events', methods=['GET'])
+@app.route('/admin/events', methods=['GET'])
 @require_admin
 def admin_events():
     """Recent events feed. Query param: limit (max 200)"""
@@ -439,6 +445,7 @@ def admin_events():
 
 
 @app.route('/api/admin/users', methods=['GET'])
+@app.route('/admin/users', methods=['GET'])
 @require_admin
 def admin_users():
     """User activity list (authenticated users only). Supports pagination."""
@@ -453,6 +460,7 @@ def admin_users():
 
 
 @app.route('/api/admin/users/<user_id>/journey', methods=['GET'])
+@app.route('/admin/users/<user_id>/journey', methods=['GET'])
 @require_admin
 def admin_user_journey(user_id: str):
     """Timeline of events for a specific user."""
@@ -461,6 +469,7 @@ def admin_user_journey(user_id: str):
 
 
 @app.route('/api/admin/health', methods=['GET'])
+@app.route('/admin/health', methods=['GET'])
 @require_admin
 def admin_health():
     """Analytics system health check."""
