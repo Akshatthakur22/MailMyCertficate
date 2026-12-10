@@ -1,4 +1,5 @@
 import os
+import sys
 import json
 import importlib.util
 import base64
@@ -38,17 +39,22 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
-# ─── Site config ───────────────────────────────────────────────────────────────
-def _load_site_config():
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site_config.py")
-    spec = importlib.util.spec_from_file_location("site_config", path)
+# ─── Local modules ─────────────────────────────────────────────────────────────
+# On Vercel the api/ folder is not on sys.path, so a plain `import site_config`
+# or `import analytics_db` fails. Load sibling modules by file path instead and
+# register them in sys.modules so `from <name> import ...` also works.
+def _load_local_module(name: str):
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"{name}.py")
+    spec = importlib.util.spec_from_file_location(name, path)
     if spec is None or spec.loader is None:
-        raise ImportError(f"site_config.py not found at {path}")
+        raise ImportError(f"{name}.py not found at {path}")
     module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
     spec.loader.exec_module(module)
     return module
 
-_site_config = _load_site_config()
+# ─── Site config ───────────────────────────────────────────────────────────────
+_site_config = _load_local_module("site_config")
 get_app_url = _site_config.get_app_url
 get_allowed_origins = _site_config.get_allowed_origins
 get_oauth_redirect_uri = _site_config.get_oauth_redirect_uri
@@ -56,6 +62,7 @@ is_production = _site_config.is_production
 
 # ─── Analytics DB (graceful — never crashes the app) ───────────────────────────
 try:
+    _load_local_module("analytics_db")
     from analytics_db import (
         init_db, record_event, record_unique_visitor, upsert_session,
         get_overview, get_daily_trend, get_recent_events,
