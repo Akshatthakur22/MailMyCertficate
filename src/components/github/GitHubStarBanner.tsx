@@ -62,7 +62,7 @@ export function GitHubStarBanner({
   const handleClick = () => {
     trackEvent({
       event: 'github_repo_clicked',
-      source: 'star_prompt',
+      source: 'star_banner',
     });
   };
 

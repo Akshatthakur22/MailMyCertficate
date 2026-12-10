@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import { Bug, Code2, Github, GitPullRequestArrow, Star } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/Button';
 import { GITHUB_REPO_URL } from '@/config/github';
+import { TrackGitHubLink } from '@/components/analytics/TrackGitHubLink';
 
 interface OpenSourceSupportCardProps {
   context?: 'success' | 'section' | 'compact';
@@ -27,22 +27,24 @@ export function OpenSourceSupportCard({ context = 'section', certificatesCount }
         </div>
 
         <div className="flex shrink-0 flex-col gap-2 sm:min-w-44">
-          <Link
+          <TrackGitHubLink
             href={GITHUB_REPO_URL}
+            source="support_card_star"
             target="_blank"
             className={buttonVariants({ variant: 'primary', size: 'sm', className: 'gap-2' })}
           >
             <Star size={14} />
             Star on GitHub
-          </Link>
-          <Link
+          </TrackGitHubLink>
+          <TrackGitHubLink
             href={`${GITHUB_REPO_URL}/issues`}
+            source="support_card_issue"
             target="_blank"
             className={buttonVariants({ variant: 'outline', size: 'sm', className: 'gap-2' })}
           >
             <Bug size={14} />
             Report issue
-          </Link>
+          </TrackGitHubLink>
         </div>
       </div>
 

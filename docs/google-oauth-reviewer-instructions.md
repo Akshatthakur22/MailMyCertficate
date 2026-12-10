@@ -104,7 +104,7 @@ After completing the flow, confirm:
 | Where are OAuth tokens stored? | Credential values are encrypted inside Flask's signed session cookie, held by the browser. The cookie is HttpOnly, Secure in production, and uses SameSite=Lax. It is not a server-side session store. |
 | Does the app access the user's inbox? | No. The Gmail permission is `gmail.send`; separate OpenID/profile/email scopes identify the connected account. There is no inbox read/modify/delete access. |
 | Does the app use any AI/ML with Gmail data? | No. No AI or ML processing is applied to any Google user data. |
-| Is the app open source? | Yes. https://github.com/akshatthakur22/MailMyCertficate |
+| Is the app open source? | Yes. https://github.com/akshatthakur22/MailMyCertificate |
 | Privacy Policy URL | https://mailmycertificate.tech/privacy-policy |
 | Terms of Service URL | https://mailmycertificate.tech/terms-of-service |
 

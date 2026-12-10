@@ -3,6 +3,7 @@ import { Github } from 'lucide-react';
 import { TrackToolCta } from '@/components/analytics/TrackToolCta';
 import { buttonVariants } from '@/components/ui/Button';
 import { GITHUB_REPO_URL } from '@/config/github';
+import { TrackGitHubLink } from '@/components/analytics/TrackGitHubLink';
 import { BrandLogo } from '@/components/BrandLogo';
 
 interface ProductNavProps {
@@ -42,14 +43,15 @@ export function ProductNav({ active, compact = false }: ProductNavProps) {
           )}
 
           <div className="flex items-center gap-2">
-            <Link
+            <TrackGitHubLink
               href={GITHUB_REPO_URL}
+              source="product_nav"
               target="_blank"
               className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-border bg-white px-3 text-sm font-medium text-secondary transition-colors hover:text-foreground"
             >
               <Github size={15} />
               <span className="hidden sm:inline">Source</span>
-            </Link>
+            </TrackGitHubLink>
             <TrackToolCta
               href="/tool"
               entryPoint="navbar"

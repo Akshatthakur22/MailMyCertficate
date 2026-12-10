@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🌐 Use the tool
+    url: https://mailmycertificate.tech/tool
+    about: Generate and send certificates right now, no signup needed.
+  - name: 📖 Guide & FAQ
+    url: https://mailmycertificate.tech/guide
+    about: Setup help, Gmail connection walkthrough and common questions.

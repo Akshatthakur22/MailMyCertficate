@@ -1,7 +1,7 @@
 import { absoluteUrl, getAppUrl } from '@/config/site';
 import type { GuideFaq } from '@/data/guideFaqs';
 
-const GITHUB_REPO = 'https://github.com/akshatthakur22/MailMyCertficate';
+const GITHUB_REPO = 'https://github.com/akshatthakur22/MailMyCertificate';
 const FOUNDER_GITHUB = 'https://github.com/akshatthakur22';
 const FOUNDER_TWITTER = 'https://twitter.com/akshatt66612958';
 const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/akshatthakur22/';

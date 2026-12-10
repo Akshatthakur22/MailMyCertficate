@@ -12,12 +12,12 @@
 
 - **Page:** https://github.com/TechnoForum-BIAS/Techno-website (README)
 - **Text:** "E-Certificate Studio & Verification Hub: Inspired by *MailMyCertificate* architecture, adapted from Python to pure Node.js (pdf-lib…)"
-- **Link:** `https://github.com/akshatthakur22/MailMyCertificate` → **404**. The real repo is `MailMyCertficate` (missing "i").
+- **Link:** `https://github.com/akshatthakur22/MailMyCertificate` → **404**. The real repo is `MailMyCertificate` (missing "i").
 - **What readers expected:** the source repo.
 
 Two ways to fix it. Either works, and A needs no outreach:
 
-- **A. Rename the repo to `MailMyCertificate`.** GitHub redirects the old `MailMyCertficate` URL automatically, so existing links, clones and the Vercel Git connection keep working. Their link starts resolving the moment you rename, and so does any future link where someone spells the name correctly. Don't create a new repo with the old name afterwards: that breaks the redirect.
+- **A. Rename the repo to `MailMyCertificate`.** GitHub redirects the old `MailMyCertificate` URL automatically, so existing links, clones and the Vercel Git connection keep working. Their link starts resolving the moment you rename, and so does any future link where someone spells the name correctly. Don't create a new repo with the old name afterwards: that breaks the redirect.
 - **B. Ask them to fix the URL.** Draft below (§3). It's a one-character PR.
 
 Count this as a **recovered** link, not a new one.
@@ -72,7 +72,7 @@ Send it as a PR on their README (a one-character fix, easy to merge) or, failing
 
 > **Title:** Fix MailMyCertificate link in README
 >
-> Hi! Thanks for crediting MailMyCertificate in the E-Certificate Studio section. The link currently 404s because the repo name is spelled `MailMyCertficate`. This PR points it to https://github.com/Akshatthakur22/MailMyCertficate so readers can find the source. If you'd rather link the live tool, it's https://mailmycertificate.tech/hackathon-certificate-generator.
+> Hi! Thanks for crediting MailMyCertificate in the E-Certificate Studio section. The link currently 404s because the repo name is spelled `MailMyCertificate`. This PR points it to https://github.com/Akshatthakur22/MailMyCertificate so readers can find the source. If you'd rather link the live tool, it's https://mailmycertificate.tech/hackathon-certificate-generator.
 
 (68 words. Send one follow-up after a week, then stop.)
 
@@ -117,7 +117,7 @@ Also do yourself: add MailMyCertificate as an alternative on AlternativeTo for *
 Add under **Tooling › Organizing**, alphabetically between *Hubot-RedisRed* and *Planning Kit*:
 
 ```markdown
-- [MailMyCertificate](https://github.com/Akshatthakur22/MailMyCertficate) ([www](https://mailmycertificate.tech/hackathon-certificate-generator)) - Generate participation and winner certificates from a CSV or Google Sheet in the browser, then email them from your own Gmail. MIT licensed.
+- [MailMyCertificate](https://github.com/Akshatthakur22/MailMyCertificate) ([www](https://mailmycertificate.tech/hackathon-certificate-generator)) - Generate participation and winner certificates from a CSV or Google Sheet in the browser, then email them from your own Gmail. MIT licensed.
 ```
 
 > **Title:** Add MailMyCertificate to Tooling › Organizing

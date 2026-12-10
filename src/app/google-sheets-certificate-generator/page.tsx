@@ -285,7 +285,7 @@ export default function GoogleSheetsCertificateGeneratorPage() {
               </Link>{' '}
               or inspect the{' '}
               <Link
-                href="https://github.com/akshatthakur22/MailMyCertficate"
+                href="https://github.com/akshatthakur22/MailMyCertificate"
                 className="text-accent hover:underline font-medium"
                 target="_blank"
                 rel="noopener noreferrer"

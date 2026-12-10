@@ -965,7 +965,7 @@ export default function PrivacyPolicy() {
                                 </p>
 
                                 <Link
-                                    href="https://github.com/akshatthakur22/MailMyCertficate"
+                                    href="https://github.com/akshatthakur22/MailMyCertificate"
                                     target="_blank"
                                     className="inline-flex items-center gap-2 mt-2 text-accent font-medium hover:text-accent/80 transition-colors"
                                 >

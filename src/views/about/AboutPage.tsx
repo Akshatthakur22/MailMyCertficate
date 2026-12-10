@@ -43,7 +43,7 @@ export default function AboutPage() {
             </div>
             <div className="flex items-center gap-3">
               <Link
-                href="https://github.com/akshatthakur22/MailMyCertficate"
+                href="https://github.com/akshatthakur22/MailMyCertificate"
                 target="_blank"
                 className="flex items-center gap-2 text-sm font-medium text-secondary hover:text-foreground transition-colors px-3 py-2 rounded-lg hover:bg-muted"
               >
@@ -236,7 +236,7 @@ attach_pdf("john_certificate.pdf")`}
                 your own version.
               </p>
               <Link
-                href="https://github.com/akshatthakur22/MailMyCertficate"
+                href="https://github.com/akshatthakur22/MailMyCertificate"
                 target="_blank"
                 className="inline-flex items-center gap-3 px-6 py-3 bg-accent text-white rounded-xl font-semibold hover:bg-accent/90 transition-colors"
               >

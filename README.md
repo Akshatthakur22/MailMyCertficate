@@ -1,100 +1,108 @@
-<p align="center">
-  <img src="https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js" alt="Next.js 16" />
-  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react" alt="React 19" />
-  <img src="https://img.shields.io/badge/Flask-Python-000000?style=for-the-badge&logo=python&logoColor=white" alt="Flask API" />
-  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
-</p>
-
 <h1 align="center">📜 MailMyCertificate</h1>
 
 <p align="center">
-  <strong>Generate and send professional certificates in minutes — mostly in your browser.</strong>
+  <strong>Turn one certificate design + a spreadsheet into hundreds of personalized PDFs, then email each one from your own Gmail.</strong><br/>
+  Free, open source, no signup. PDFs are generated in your browser, so participant data never leaves your device.
 </p>
 
 <p align="center">
-  Open-source, privacy-first certificate automation for hackathons, educators, and event organizers.<br/>
-  Upload a template → Add participants (CSV or Google Sheets) → Place fields → Generate PDFs → Download ZIP or send via Gmail.
+  <a href="https://mailmycertificate.tech/tool"><strong>Try it live →</strong></a> ·
+  <a href="#-quick-start-2-minutes">Run locally</a> ·
+  <a href="#-contributing">Contribute</a> ·
+  <a href="https://github.com/akshatthakur22/MailMyCertificate/issues">Report a bug</a>
 </p>
 
 <p align="center">
-  <a href="https://mailmycertificate.tech">Live site</a> •
-  <a href="#-features">Features</a> •
-  <a href="#-architecture">Architecture</a> •
-  <a href="#-getting-started">Getting Started</a> •
-  <a href="#-deployment">Deployment</a> •
-  <a href="#-roadmap">Roadmap</a>
+  <img src="https://img.shields.io/github/stars/akshatthakur22/MailMyCertificate?style=flat&logo=github" alt="GitHub stars" />
+  <img src="https://img.shields.io/github/license/akshatthakur22/MailMyCertificate?style=flat" alt="MIT license" />
+  <img src="https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat" alt="PRs welcome" />
+  <img src="https://img.shields.io/badge/Next.js-16-black?style=flat&logo=next.js" alt="Next.js 16" />
+</p>
+
+<!--
+  TODO: record a 15–20s GIF of the real flow (upload template → CSV → drag name field
+  → generate → ZIP) and save it as docs/demo.gif, then swap the image below for:
+  <img src="docs/demo.gif" alt="MailMyCertificate demo" width="800" />
+-->
+<p align="center">
+  <a href="https://mailmycertificate.tech">
+    <img src="public/og-image-v2.png" alt="MailMyCertificate: create and send certificates in batches" width="800" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>⭐ If this saved you an afternoon of copy-pasting names into Canva, a star helps other organizers find it.</sub>
 </p>
 
 ---
 
-## 🌟 Overview
+## Why this exists
 
-**MailMyCertificate** is a full certificate workflow: design on a visual canvas, batch-generate PDFs client-side, then optionally send them through **your own Gmail account** via Google OAuth.
+Every hackathon, workshop and webinar ends the same way: someone spends hours pasting names into a Canva template, exporting PDFs one by one and attaching them to emails one at a time.
 
-| Layer | What runs where |
-|--------|------------------|
-| **PDF generation** | 100% in the browser (Web Worker + `pdf-lib`) |
-| **Participant data** | Stored in **IndexedDB** (Dexie) on your device |
-| **Gmail send + OAuth** | **Flask API** on Vercel (`/api/*`) — only when you choose to email |
+The alternatives are either paid SaaS tools that charge per certificate, or tools that make you upload your participant list to someone else's server.
 
-Production: **[mailmycertificate.tech](https://mailmycertificate.tech)**
+MailMyCertificate does it in a few minutes, for free, and the generation happens **in your browser**:
 
----
+| | MailMyCertificate | Typical certificate SaaS |
+|---|---|---|
+| Price | Free, MIT licensed | Per-certificate or monthly plans |
+| Signup | None | Required |
+| Where PDFs are generated | Your browser (Web Worker) | Their servers |
+| Where participant data lives | Your device (IndexedDB) | Their database |
+| Email sent from | Your own Gmail | Their domain |
+| Self-hostable | Yes | No |
 
-## Built by Akshat Thakur
+## How it works
 
-**Created by [Akshat Thakur](https://github.com/akshatthakur22)**, a software developer building web applications and tools that solve real problems.
-
-If you like MailMyCertificate, you might also find these useful:
-
-- **[SafeExam](https://safexam.in)** — Online examination platform
-- **[Calcuzy](https://calcuzy.app)** — Productivity and calculation tool
-- **[Priya Sarv Utthan](https://priyasarvutthan.org)** — Platform for a non-profit organization
-
-Connect on [GitHub](https://github.com/akshatthakur22) • [LinkedIn](https://www.linkedin.com/in/akshatthakur22/) • [Twitter/X](https://twitter.com/akshatt66612958)
-
----
+1. **Upload a template.** Any JPG/PNG design, e.g. one you made in Canva.
+2. **Add participants.** CSV upload or a public Google Sheets link.
+3. **Place fields.** Drag `{{Name}}`, `{{Event}}` and other columns onto the design and pick the font, size and color.
+4. **Generate.** All PDFs are rendered client-side with `pdf-lib`. Download them as a ZIP or one combined PDF.
+5. **Send (optional).** Connect Gmail and send each person their own certificate with a personalized message.
 
 ## ✨ Features
 
-### Certificate wizard (`/tool`)
+- **Visual field editor:** drag and drop, zoom, alignment, undo/redo (Ctrl+Z / Ctrl+Y)
+- **Fonts:** standard PDF fonts, Google fonts (including Hindi/Devanagari and Arabic), or upload your own TTF
+- **Batch generation in a Web Worker:** the UI stays responsive, and an interrupted batch resumes after a refresh
+- **Export:** ZIP of individual PDFs, or a single multi-page PDF for printing
+- **Gmail delivery:** `{{column}}` variables in subject/body, live progress, retry on failure
+- **Opt-in verification:** QR code on each certificate linking to a public verification page
+- **Privacy-first:** sessions are stored in IndexedDB on your device; you can wipe them from `/settings`
 
-| Feature | Description |
-|---------|-------------|
-| **Template upload** | JPG/PNG templates with dimension detection |
-| **CSV import** | Up to 400 rows, header detection, preview table |
-| **Google Sheets import** | Paste a public sheet URL and sync participant data |
-| **Visual field editor** | Drag-and-drop fields, zoom, properties panel (size, alignment, color) |
-| **Undo / redo** | Field placement history via `zundo` (Ctrl+Z / Ctrl+Y) |
-| **Single-certificate preview** | Preview modal before batch generation |
-| **Batch PDF generation** | Web Worker + chunked processing; resume after refresh |
-| **ZIP download** | All completed PDFs in one archive |
-| **Opt-in verification** | Publish minimal certificate metadata and add QR links to a public verification page |
-| **Session recovery** | Restore in-progress batches from IndexedDB |
+---
 
-### Email delivery (`/email`)
+## 🚀 Quick start (2 minutes)
 
-| Feature | Description |
-|---------|-------------|
-| **Gmail OAuth** | Connect your Google account (Gmail API `gmail.send`) |
-| **Personalized compose** | Subject/body with `{{column}}` variables from CSV |
-| **Attachments** | Sends generated PDF per recipient |
-| **Send tracker** | Live progress, failures list, retry-friendly queue |
-| **Refresh guard** | Warns before leaving during an active send |
+You **don't** need Google Cloud credentials to work on the editor, CSV import or PDF generation; those run entirely in the browser.
 
-### Site & privacy
+```bash
+git clone https://github.com/akshatthakur22/MailMyCertificate.git
+cd MailMyCertificate
+npm install
+npm run dev
+```
 
-| Page | Purpose |
-|------|---------|
-| `/` | Landing + marketing |
-| `/guide` | How-to, FAQs, OAuth walkthrough |
-| `/about` | Project story |
-| `/contact` | Contact |
-| `/settings` | Local data management (view / delete sessions) |
-| `/privacy-policy`, `/terms-of-service` | Legal pages |
+Open <http://localhost:3000/tool>. Use `test.csv` and `Test_Template.png` from the repo root as sample data.
 
-Also: SEO metadata, JSON-LD, sitemap, PWA manifest, service worker (static assets), Vercel Analytics.
+Only the **Gmail sending** and **Google Sheets import** features need the Python API. See [Full setup](#full-setup-with-gmail-sending) below.
+
+---
+
+## 🤝 Contributing
+
+Contributions of every size are welcome, from typo fixes to new features.
+
+- 🟢 **New here?** Pick an issue labelled [`good first issue`](https://github.com/akshatthakur22/MailMyCertificate/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). They're scoped, and each one says which files to look at.
+- 🙋 **Want something bigger?** See [`help wanted`](https://github.com/akshatthakur22/MailMyCertificate/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
+- 💡 **Have an idea or a use case we don't cover?** [Open an issue](https://github.com/akshatthakur22/MailMyCertificate/issues/new/choose).
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow. Comment on an issue before starting so two people don't build the same thing.
+
+<a href="https://github.com/akshatthakur22/MailMyCertificate/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=akshatthakur22/MailMyCertificate" alt="Contributors" />
+</a>
 
 ---
 
@@ -102,98 +110,81 @@ Also: SEO metadata, JSON-LD, sitemap, PWA manifest, service worker (static asset
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────┐
-│                         Browser (Next.js 16)                              │
+│                         Browser (Next.js 16)                             │
 │  /tool  → Wizard (Zustand + Dexie IDB) → Web Worker → pdf-lib → ZIP      │
-│  /email → Gmail composer → fetch('/api/...', credentials: 'include')       │
+│  /email → Gmail composer → fetch('/api/...', credentials: 'include')     │
 └───────────────────────────────┬──────────────────────────────────────────┘
-                                │  /api/*  (Vercel Services)
+                                │  /api/*  (only when sending email / importing Sheets)
                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────┐
-│                    Flask backend (api/index.py)                           │
-│  GET  /api/auth/login      → Google OAuth URL                             │
-│  GET  /api/auth/callback   → Exchange code, session + CSRF                  │
-│  GET  /api/auth/status     → Connected Gmail + csrf_token sync              │
-│  POST /api/send-email      → Gmail API send (PDF attachment)                │
-│  POST /api/sheets/import   → Google Sheets CSV fetch                        │
+│                    Flask backend (api/index.py)                          │
+│  GET  /api/auth/login      → Google OAuth URL                            │
+│  GET  /api/auth/callback   → Exchange code, session + CSRF               │
+│  GET  /api/auth/status     → Connected Gmail + csrf_token sync           │
+│  POST /api/send-email      → Gmail API send (PDF attachment)             │
+│  POST /api/sheets/import   → Google Sheets CSV fetch                     │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Vercel routing** (`vercel.json`): Next.js at `/`, Flask at `/api` via `experimentalServices`.
+| Layer | What runs where |
+|--------|------------------|
+| **PDF generation** | 100% in the browser (Web Worker + `pdf-lib`) |
+| **Participant data** | Stored in **IndexedDB** (Dexie) on your device |
+| **Gmail send + OAuth** | **Flask API** on Vercel (`/api/*`), only when you choose to email |
 
-**Local dev**: `next.config.ts` rewrites `/api/*` → `http://localhost:8000` when `NODE_ENV=development`.
+**Tech stack:** Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Zustand + `zundo` · Dexie · pdf-lib + fontkit · JSZip · PapaParse · Flask · Gmail API · Vercel
 
----
-
-## 🛠 Tech Stack
-
-| Category | Technology | Purpose |
-|----------|------------|---------|
-| Frontend | Next.js 16, React 19, TypeScript 5 | App Router, UI |
-| Styling | Tailwind CSS 4 | Design system |
-| State | Zustand + `zundo` + persist | Wizard state, undo/redo |
-| Storage | Dexie (IndexedDB) | Sessions, templates, PDFs, email queue |
-| PDF | pdf-lib + Web Worker | Client-side generation |
-| ZIP | JSZip | Batch download |
-| CSV | PapaParse | File parsing |
-| Backend | Flask, google-auth-oauthlib, Gmail API | OAuth + send + Sheets proxy |
-| Deploy | Vercel (Next + Python services) | Production hosting |
-| Analytics | @vercel/analytics | Usage metrics |
-
----
-
-## 📁 Project Structure
+<details>
+<summary><strong>Project structure</strong></summary>
 
 ```
 MailMyCertificate/
 ├── api/
 │   ├── index.py              # Flask app (OAuth, send-email, sheets)
 │   └── site_config.py        # APP_URL, CORS, redirect URI helpers
-├── public/
-│   ├── logo.png              # Brand asset
-│   ├── icon-192.png, icon-512.png, favicon-48.png
-│   ├── manifest.json         # PWA
-│   └── sw.js                 # Service worker (static cache; skips /api)
+├── public/                   # Brand assets, PWA manifest, service worker
 ├── src/
 │   ├── app/                  # Routes (/, /tool, /email, /guide, …)
 │   ├── views/                # Page-level views
 │   ├── components/           # UI, wizard, email, session, seo, guide
 │   ├── core/
 │   │   ├── db/schema.ts      # Dexie tables
+│   │   ├── engine/           # PDF renderer + font manager
 │   │   ├── session/          # Session manager + recovery
 │   │   ├── queue/            # Email queue
 │   │   └── worker/           # PDF generation worker
 │   ├── services/             # template, csv, email, sheets, zip, pdf
 │   ├── store/useAppStore.ts  # Zustand + temporal + persist
-│   ├── config/site.ts        # Public URL helpers (frontend)
-│   └── lib/                  # metadata, SEO, structured data
+│   └── lib/                  # analytics, metadata, SEO, structured data
+├── tests/                    # Python API tests (pytest)
 ├── vercel.json               # Next + Flask services
-├── requirements.txt          # Python dependencies
-├── next.config.ts
 └── .env.example
 ```
 
+</details>
+
 ---
 
-## 🚀 Getting Started
+## Full setup (with Gmail sending)
+
+<details>
+<summary><strong>Expand for Gmail / Google Sheets setup</strong></summary>
 
 ### Prerequisites
 
 - **Node.js** ≥ 18
-- **Python** ≥ 3.10 (for local Gmail API)
-- **Google Cloud** OAuth client (Web) with Gmail API enabled
+- **Python** ≥ 3.10
+- A **Google Cloud** OAuth client (Web) with the Gmail API enabled
 
-### 1. Clone & install
+### 1. Install
 
 ```bash
-git clone https://github.com/akshatthakur22/MailMyCertficate.git
-cd MailMyCertficate
 npm install
 pip install -r requirements.txt
+cp .env.example .env.local
 ```
 
 ### 2. Environment variables
-
-Copy `.env.example` → `.env.local` and fill in:
 
 ```bash
 NEXT_PUBLIC_APP_URL=http://localhost:3000
@@ -208,35 +199,24 @@ In **Google Cloud Console** → OAuth client → add:
 - **Authorized JavaScript origins:** `http://localhost:3000`
 - **Authorized redirect URIs:** `http://localhost:3000/api/auth/callback`
 
-For production, also add `https://mailmycertificate.tech` and  
-`https://mailmycertificate.tech/api/auth/callback`.
+### 3. Run (two terminals)
+
+```bash
+# Terminal A: Flask API on :8000
+python api/index.py
+
+# Terminal B: Next.js on :3000 (proxies /api/* to :8000 in development)
+npm run dev
+```
+
+Or run both with the [Vercel CLI](https://vercel.com/docs/cli): `vercel dev -L`.
 
 ### Public verification domain
 
 Verification is opt-in in the certificate editor. When enabled, generated QR codes
-point to `https://verify.mailmycertificate.tech/certificate/<id>`. Add
-`verify.mailmycertificate.tech` as a domain on the Vercel project, configure its
-DNS record as Vercel requests, and set `NEXT_PUBLIC_VERIFICATION_URL` to that
-domain. Verification records require the production `DATABASE_URL`; local
-development falls back to the existing SQLite database.
-
-### 3. Run locally (two terminals)
-
-**Terminal A — Flask API (port 8000):**
-
-```bash
-python api/index.py
-```
-
-**Terminal B — Next.js:**
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000). Gmail connect and send only work when both are running.
-
-Alternatively, with the [Vercel CLI](https://vercel.com/docs/cli): `vercel dev -L` runs frontend + backend together.
+point to `https://verify.mailmycertificate.tech/certificate/<id>`. Set
+`NEXT_PUBLIC_VERIFICATION_URL` to your own domain when self-hosting. Verification records
+need `DATABASE_URL` in production; local development falls back to SQLite.
 
 ### Scripts
 
@@ -244,108 +224,82 @@ Alternatively, with the [Vercel CLI](https://vercel.com/docs/cli): `vercel dev -
 |---------|-------------|
 | `npm run dev` | Next.js dev server |
 | `npm run build` | Production build |
-| `npm run start` | Start production Next server |
 | `npm run lint` | ESLint |
-| `python api/index.py` | Flask API on `:8000` (local) |
+| `python api/index.py` | Flask API on `:8000` |
+| `pytest tests/` | Python API tests |
 
----
+</details>
 
-## 🚢 Deployment (Vercel)
+## 🚢 Deploy your own copy (Vercel)
 
-1. Import the GitHub repo on Vercel.
+<details>
+<summary><strong>Expand for deployment steps</strong></summary>
+
+1. Fork this repo and import it on Vercel.
 2. Set **Production** environment variables:
 
 | Variable | Example |
 |----------|---------|
-| `APP_URL` | `https://mailmycertificate.tech` |
-| `NEXT_PUBLIC_APP_URL` | `https://mailmycertificate.tech` |
+| `APP_URL` | `https://your-domain.com` |
+| `NEXT_PUBLIC_APP_URL` | `https://your-domain.com` |
 | `FLASK_SECRET_KEY` | long random string |
 | `GOOGLE_CREDENTIALS_JSON` | full OAuth client JSON (single line) |
 
-3. Ensure `vercel.json` uses `experimentalServices` (already in repo).
-4. Redeploy after env changes.
+3. `vercel.json` already routes Next.js at `/` and Flask at `/api` via `experimentalServices`.
+4. Redeploy after changing env vars.
 
 **Checklist after deploy**
 
-- `GET /api/auth/login` returns JSON with `authorization_url` (not HTML 500).
-- `redirect_uri` in that URL matches Google Console exactly.
-- Connect Gmail on `/email`, then send a test message.
+- `GET /api/auth/login` returns JSON with `authorization_url` (not an HTML 500).
+- The `redirect_uri` in that URL matches Google Console exactly.
+- Connect Gmail on `/email` and send yourself a test message.
 
----
+</details>
 
 ## 📧 How email works
 
-1. User clicks **Connect Gmail** → `/api/auth/login` → Google OAuth.
-2. Callback → `/api/auth/callback` stores OAuth credentials in an **encrypted field inside Flask's signed session cookie**. The cookie is held by the browser; it is not a server-side session store.
-3. Frontend syncs **CSRF token** from redirect URL + `/api/auth/status`.
-4. Each send: `POST /api/send-email` with `credentials: 'include'`, `X-CSRF-Token`, and PDF attachment (multipart).
+1. The user clicks **Connect Gmail** → `/api/auth/login` → Google OAuth (`gmail.send` scope only).
+2. The callback at `/api/auth/callback` stores OAuth credentials in an **encrypted field inside Flask's signed session cookie**. The cookie lives in the browser; there is no server-side session store.
+3. The frontend syncs a **CSRF token** from the redirect URL and `/api/auth/status`.
+4. Each send is a `POST /api/send-email` with `credentials: 'include'`, `X-CSRF-Token` and the PDF attachment.
 
-The API decrypts credentials when it needs to refresh a token or call Gmail. CSV-based generation and PDF rendering stay in the browser. Public Google Sheets data is fetched through the Flask API, and when you send email, each recipient, message, and PDF attachment is sent to the Flask API and then to Gmail.
+CSV parsing and PDF rendering stay in the browser. When you send email, each recipient's message and PDF pass through the Flask API to Gmail. Public Google Sheets are fetched through the Flask API.
 
 ---
 
 ## 🗺 Roadmap
 
-### Done recently
-- Gmail OAuth + send via Flask on Vercel
-- IndexedDB sessions + recovery
-- Google Sheets import
-- Undo/redo, preview modal, email send UI
-- SEO, PWA, settings / legal pages
+**Shipped**
+- Gmail OAuth + send, Google Sheets import
+- Custom and Google fonts (incl. Devanagari and Arabic), custom TTF upload
+- ZIP and combined-PDF export, QR verification pages
+- IndexedDB sessions with recovery, undo/redo, preview
 
-### Next
-- [ ] Custom font embedding in PDFs (beyond Helvetica)
-- [ ] Personalized ZIP filenames from CSV columns
-- [ ] Stronger CSV validation (duplicates, email column hints)
+**Next** (each has or will have an issue; comment there to pick it up)
+- [ ] Choose the ZIP filename pattern from CSV columns
+- [ ] CSV validation: duplicate rows, invalid emails, email-column hints
+- [ ] Excel (`.xlsx`) upload
 - [ ] Dark mode
-- [ ] Automated tests (unit + E2E)
-- [ ] Rate-limit UX for large Gmail batches
+- [ ] Automated tests (Jest unit + Playwright E2E)
+- [ ] Better UX for Gmail daily send limits on large batches
+- [ ] Docker image for self-hosting
 
 ---
 
-## 🤝 Contributing
+## 👤 Author
 
-1. Fork the repo
-2. Create a branch (`git checkout -b feature/your-feature`)
-3. Commit and push
-4. Open a Pull Request
+Built by **[Akshat Thakur](https://github.com/akshatthakur22)** · [LinkedIn](https://www.linkedin.com/in/akshatthakur22/) · [Twitter/X](https://twitter.com/akshatt66612958)
 
-Issues and PRs are welcome.
+Other projects: [SafeExam](https://safexam.in) (online exams) · [Calcuzy](https://calcuzy.app) (calculators) · [Priya Sarv Utthan](https://priyasarvutthan.org) (non-profit site)
 
----
+Built on [pdf-lib](https://pdf-lib.js.org/), [PapaParse](https://www.papaparse.com/), [JSZip](https://stuk.github.io/jszip/), [Zustand](https://github.com/pmndrs/zustand), [Dexie](https://dexie.org/), [Next.js](https://nextjs.org/) and [Flask](https://flask.palletsprojects.com/).
 
 ## 📄 License
 
-MIT License — see [LICENSE](LICENSE) if present in the repo root.
-
----
-
-## 🙏 Acknowledgements
-
-Built with dedication by Akshat Thakur using:
-
-- [pdf-lib](https://pdf-lib.js.org/) · [PapaParse](https://www.papaparse.com/) · [JSZip](https://stuk.github.io/jszip/)
-- [Zustand](https://github.com/pmndrs/zustand) · [Dexie](https://dexie.org/) · [Next.js](https://nextjs.org/) · [Flask](https://flask.palletsprojects.com/)
-- [Tailwind CSS](https://tailwindcss.com/) · [TypeScript](https://www.typescriptlang.org/) · [React](https://react.dev/)
-
-Thanks to the open-source community for tools that make this possible.
-
----
+[MIT](LICENSE): free to use, modify and self-host, including commercially.
 
 <p align="center">
-  Built with ❤ by <a href="https://github.com/akshatthakur22">Akshat Thakur</a>
+  <br/>
+  <strong>If MailMyCertificate helped your event, please ⭐ star the repo.</strong><br/>
+  <sub>It's the main way other organizers discover it.</sub>
 </p>
-
----
-## 👨‍💻 For Developers
-If you're looking to **fork, customize, or contribute** to MailMyCertificate:
-- Check out the [/for-developers](#) page (coming soon) for architecture deep-dive and customization guide
-- Read [CONTRIBUTING.md](CONTRIBUTING.md) for development workflow, code style, and PR process
-- Review [GitHub Issues](https://github.com/akshatthakur22/MailMyCertficate/issues) for bugs and feature requests
-- Join the discussion on [Discussions](https://github.com/akshatthakur22/MailMyCertficate/discussions) or email via GitHub profile
-
-**Why fork MailMyCertificate?**
-- You don't need to build certificate generation + Gmail integration from scratch
-- The entire workflow is open and transparent — no black box
-- Deploy to your own infrastructure (Vercel, self-hosted, Docker)
-- Customize fields, styling, or logic to fit your specific workflow

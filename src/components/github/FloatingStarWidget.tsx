@@ -62,7 +62,7 @@ export function FloatingStarWidget() {
           href={GITHUB_REPO_URL}
           target="_blank"
           onClick={() => {
-            trackEvent({ event: 'github_repo_clicked', source: 'star_prompt' });
+            trackEvent({ event: 'github_repo_clicked', source: 'floating_widget' });
           }}
           className="flex items-center gap-2 text-sm font-medium"
         >

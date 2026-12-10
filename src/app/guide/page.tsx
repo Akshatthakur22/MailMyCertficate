@@ -51,7 +51,7 @@ export default function Guide() {
                         </div>
                         <div className="flex items-center gap-3">
                             <Link
-                                href="https://github.com/akshatthakur22/MailMyCertficate"
+                                href="https://github.com/akshatthakur22/MailMyCertificate"
                                 target="_blank"
                                 className="flex items-center gap-2 text-sm font-medium text-secondary hover:text-foreground transition-colors px-3 py-2 rounded-lg hover:bg-muted/20"
                             >
