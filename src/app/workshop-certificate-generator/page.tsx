@@ -130,7 +130,7 @@ export default function WorkshopCertificateGeneratorPage() {
               Read the full details in our{' '}
               <Link href="/privacy-policy" className="text-accent hover:underline font-medium">privacy policy</Link>
               {' '}or inspect the{' '}
-              <Link href="https://github.com/akshatthakur22/MailMyCertficate" target="_blank" rel="noopener noreferrer"
+              <Link href="https://github.com/akshatthakur22/MailMyCertificate" target="_blank" rel="noopener noreferrer"
                 className="text-accent hover:underline font-medium">open-source code</Link>.
             </p>
           </div>

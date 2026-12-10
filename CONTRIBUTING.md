@@ -1,152 +1,106 @@
 # Contributing to MailMyCertificate
 
-Thank you for your interest in contributing! This document explains how to get started.
+Thanks for helping out! Whether it's your first open-source PR or your hundredth, you're welcome here.
 
----
-
-## Quick Links
-
-- **GitHub:** https://github.com/akshatthakur22/MailMyCertficate
-- **Issues:** https://github.com/akshatthakur22/MailMyCertficate/issues
+- **Issues:** https://github.com/akshatthakur22/MailMyCertificate/issues
 - **Live site:** https://mailmycertificate.tech
 
 ---
 
-## How to Contribute
+## Find something to work on
 
-### 1. Report Issues
+1. Browse [`good first issue`](https://github.com/akshatthakur22/MailMyCertificate/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). These are small, well-scoped tasks, and each one lists the files to start from.
+2. For bigger work, look at [`help wanted`](https://github.com/akshatthakur22/MailMyCertificate/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
+3. **Comment on the issue** ("I'd like to take this") before you start. You'll be assigned so nobody duplicates your work.
+4. If you're stuck for more than a day, ask in the issue. Questions are a normal part of contributing.
 
-Found a bug or have a suggestion? Open a GitHub issue with:
+Have your own idea? Open a feature request first so we can agree on the approach before you spend time on code.
 
-- **Description:** What's the problem or idea?
-- **Reproduction steps:** How do I see it?
-- **Environment:** Browser, OS, device (especially for UI issues)
-- **Screenshots:** If visual, please include one
+---
 
-### 2. Suggest Features
+## Setup
 
-Have an idea? Open a GitHub issue with:
+### Frontend only (most issues): about 2 minutes, no credentials
 
-- **Problem:** What real problem does this solve?
-- **Current behavior:** How do users work around it?
-- **Suggested solution:** What would improve it?
-- **Alternatives:** What else might work?
-
-### 3. Contribute Code
-
-#### Setup
+The template editor, CSV import, PDF generation and ZIP export all run in the browser. You don't need Python or Google Cloud for them.
 
 ```bash
-# Clone the repo
-git clone https://github.com/akshatthakur22/MailMyCertficate.git
-cd MailMyCertficate
-
-# Install dependencies
+git clone https://github.com/<your-username>/MailMyCertificate.git
+cd MailMyCertificate
 npm install
-pip install -r requirements.txt
-
-# Copy environment file
-cp .env.example .env.local
-# Edit .env.local with your values (or leave defaults for local dev)
+npm run dev
 ```
 
-#### Development
+Open http://localhost:3000/tool and use `Test_Template.png` and `test.csv` from the repo root as sample data.
+
+### Full stack (Gmail sending / Google Sheets import)
+
+Only needed if your change touches `api/` or the `/email` flow:
 
 ```bash
-# Terminal 1: Start Next.js dev server
-npm run dev
-
-# Terminal 2: Start Flask backend (if working on email/auth)
-python api/index.py
+pip install -r requirements.txt
+cp .env.example .env.local   # fill in Google OAuth credentials (see README → Full setup)
+python api/index.py          # Flask API on :8000, in a second terminal
 ```
 
-Open http://localhost:3000
-
-#### Code Style
-
-- **TypeScript:** Use for all new frontend code
-- **Components:** Keep small and focused (single responsibility)
-- **Naming:** Use descriptive names (`isLoading` not `loading`)
-- **Comments:** Explain *why*, not *what*
-- **Testing:** Test locally in Chrome and Firefox
-
-#### Before You Commit
-
-- Run the linter: `npm run lint`
-- Test your changes manually
-- Make sure the app still builds: `npm run build`
-
-#### Commit Messages
-
-Use this format:
-
-- `fix: Fix email validation logic` — Bug fixes
-- `feature: Add dark mode` — New features
-- `docs: Update README` — Documentation only
-- `refactor: Simplify CSV parsing` — Code cleanup (no behavior change)
-
-#### Opening a Pull Request
-
-1. Fork the repository
-2. Create a branch: `git checkout -b fix/issue-name`
-3. Make your changes
-4. Commit: `git commit -m "fix: Description"`
-5. Push: `git push origin fix/issue-name`
-6. Open a PR on GitHub with a description
-
-**PR Title:** Keep it under 60 characters
-
-**PR Description:**
-- What changed and why?
-- Any relevant issue numbers (#123)
-- How was this tested?
-
-### 4. Improve Documentation
-
-- Fix typos in README.md
-- Expand the guide at `/guide`
-- Add examples or tutorials
-- Clarify confusing sections
-
-Open a PR with your improvements.
+`npm run dev` proxies `/api/*` to `localhost:8000` in development.
 
 ---
 
-## Code of Conduct
+## Where things live
 
-- **Be respectful:** Assume good intent
-- **Be inclusive:** Welcome all backgrounds
-- **Be constructive:** Focus on ideas, not people
-- **Be patient:** Maintainers are volunteers
-
----
-
-## Development Philosophy
-
-MailMyCertificate is built around these principles:
-
-- **Privacy first:** Users control their data
-- **Browser first:** Client-side processing when possible
-- **Simplicity:** Remove friction, not add features
-- **Honesty:** Clear communication, no dark patterns
-- **Craftsmanship:** Details matter
-
-When contributing, keep these in mind.
+| You want to change… | Look in |
+|---|---|
+| The certificate editor | `src/components/wizard/`, `src/components/studio/` |
+| CSV parsing / validation | `src/services/csvService.ts` |
+| PDF rendering and fonts | `src/core/engine/` (`pdfRenderer.ts`, `fontManager.ts`) |
+| Batch generation worker | `src/core/worker/` |
+| ZIP / combined PDF download | `src/components/wizard/GenerationView.tsx`, `src/services/zipService.ts` |
+| Email sending UI | `src/views/email/`, `src/components/email/` |
+| Gmail / OAuth backend | `api/index.py` |
+| Local storage (IndexedDB) | `src/core/db/schema.ts` |
 
 ---
 
-## Questions?
+## Making a pull request
 
-- Open a GitHub Issue (public discussion)
-- Check existing issues (your question might be answered)
-- Email: [Check profile for contact info]
+1. Fork the repo and create a branch: `git checkout -b fix/short-description`
+2. Make your change and keep the PR focused on one thing.
+3. Check it:
+   ```bash
+   npm run lint
+   npm run build
+   pytest tests/        # only if you touched api/
+   ```
+4. Test it manually in the browser (Chrome and Firefox if it's a UI change). Screenshots or a short GIF in the PR help a lot.
+5. Commit using this format:
+   - `fix: Handle empty rows in CSV import`
+   - `feat: Add ZIP filename pattern picker`
+   - `docs: Clarify Gmail setup`
+   - `refactor: Simplify font loading`
+6. Open the PR and link the issue (`Closes #12`).
+
+You should get a first review within a few days. Small follow-up changes are normal, not a sign that something is wrong.
 
 ---
+
+## Reporting bugs and requesting features
+
+Use the [issue templates](https://github.com/akshatthakur22/MailMyCertificate/issues/new/choose). For bugs, browser + OS + steps to reproduce make them fixable. **Never attach real participant CSVs**; use made-up names and emails.
+
+---
+
+## Principles
+
+- **Privacy first:** participant data stays on the user's device unless they choose to email.
+- **Browser first:** do work client-side when possible.
+- **Simplicity:** remove friction rather than add settings.
+- **Honesty:** clear communication, no dark patterns.
+
+## Code of conduct
+
+Be respectful, assume good intent, and keep feedback about the code, not the person.
 
 ## Recognition
 
-Contributors are recognized in the README. Thank you for your time and effort!
-
----
-
-Happy contributing! 🎓
+Every merged contributor appears in the contributors grid on the README automatically. Thank you! 🎓

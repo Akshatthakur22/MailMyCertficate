@@ -50,7 +50,7 @@ The biggest problems are **truthfulness** and **host consolidation**, not raw te
 | JSON-LD not detected | Present on **all** pages: Organization, WebSite, SoftwareApplication, Person, FAQPage, HowTo, BreadcrumbList, WebPage. The problems are scope and accuracy, not absence (see §6). | Partly wrong |
 | GTM `<noscript>` iframe leaks as visible text | `<noscript>` is effectively the first child of `<body>` (only Next's empty `<div hidden>` comes before it) and holds an iframe with no text. **Not reproduced.** | Not a bug |
 | Sitemap lastmod frozen at July 2026 | Confirmed. Every `lastmod` is 2026-07-27 or 2026-07-31, hand-maintained in `src/data/pageDates.ts`. | Confirmed |
-| GitHub links use "MailMyCertficate" (typo) | That **is** the real repo name (`git remote`: `Akshatthakur22/MailMyCertficate`). Links resolve with 200. Renaming the repo is optional; GitHub would redirect. | Not broken |
+| GitHub links use "MailMyCertificate" (typo) | That **is** the real repo name (`git remote`: `Akshatthakur22/MailMyCertificate`). Links resolve with 200. Renaming the repo is optional; GitHub would redirect. | Not broken |
 | "Try sample project" CTA has no href | It is a `<button>` (`SampleProjectLauncher.tsx`) that builds a sample session in IndexedDB and then routes to `/tool`. It works. | Not a bug |
 | Junk URLs indexed | All 9 listed URLs already return **404** in production. They will drop out on their own. Optional: 301 the ones that still get impressions. | Mostly done |
 | `/tool`, `/settings` noindex | Confirmed `noindex, nofollow`, and left out of the sitemap. `/email` too. | Done |

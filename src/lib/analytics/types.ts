@@ -159,7 +159,18 @@ export interface RepeatCertificateGenerationEvent extends AnalyticsBasePayload {
 
 export type GitHubStarPromptTrigger = 'certificate_generated' | 'certificate_downloaded';
 
-export type GitHubRepoClickSource = 'star_prompt';
+/**
+ * Where a GitHub link was clicked. Keep these distinct so we can see which
+ * placement actually sends people to the repo.
+ */
+export type GitHubRepoClickSource =
+  | 'star_prompt'
+  | 'navbar'
+  | 'product_nav'
+  | 'floating_widget'
+  | 'star_banner'
+  | 'support_card_star'
+  | 'support_card_issue';
 
 export interface GitHubStarPromptShownEvent extends AnalyticsBasePayload {
   event: 'github_star_prompt_shown';

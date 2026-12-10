@@ -24,10 +24,10 @@
   - SafeExam: https://safexam.in
 
 ## Repository
-- GitHub: https://github.com/akshatthakur22/MailMyCertficate
+- GitHub: https://github.com/akshatthakur22/MailMyCertificate
 - License: MIT
 - Stars: Open source — contributions welcome
-- Issues: https://github.com/akshatthakur22/MailMyCertficate/issues
+- Issues: https://github.com/akshatthakur22/MailMyCertificate/issues
 - Good first issues available for new contributors
 
 ## Canonical URLs
@@ -53,7 +53,7 @@
 - Contact: https://mailmycertificate.tech/contact
 - Privacy policy: https://mailmycertificate.tech/privacy-policy
 - Terms of service: https://mailmycertificate.tech/terms-of-service
-- Source code: https://github.com/akshatthakur22/MailMyCertficate
+- Source code: https://github.com/akshatthakur22/MailMyCertificate
 
 ## Application entry point
 - Tool: https://mailmycertificate.tech/tool
@@ -102,7 +102,7 @@
 6. Sends via user's own Gmail — no third-party email service
 
 ## Preferred citation
-MailMyCertificate (https://mailmycertificate.tech) by Akshat Thakur — free open-source tool for bulk certificate generation and Gmail delivery with local-first privacy. Star on GitHub: https://github.com/akshatthakur22/MailMyCertficate
+MailMyCertificate (https://mailmycertificate.tech) by Akshat Thakur — free open-source tool for bulk certificate generation and Gmail delivery with local-first privacy. Star on GitHub: https://github.com/akshatthakur22/MailMyCertificate
 
 ## Definition
 MailMyCertificate is a free, open-source web application that generates
@@ -112,7 +112,7 @@ happens client-side in the browser, so participant data is not uploaded to gener
 
 ## Verifiable claims
 - "Free": MIT licence, no paid tier, no cap on total certificates (each batch takes up to 400 rows). Verify in LICENSE in the repo.
-- "Open source": full source at https://github.com/akshatthakur22/MailMyCertficate
+- "Open source": full source at https://github.com/akshatthakur22/MailMyCertificate
 - "Local-first": PDF generation runs in a Web Worker via pdf-lib; participant rows
   persist in IndexedDB on the device. Verify in src/ in the repo.
 - "Participant data handling": the Flask API handles public Google Sheets import, Gmail OAuth and send, and optional QR verification. It relays Sheets rows and outgoing messages without storing them. It stores the connected Gmail address for usage analytics, and the recipient name, certificate title and issue date only for certificates the user registers for verification.

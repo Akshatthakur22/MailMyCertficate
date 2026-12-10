@@ -1,5 +1,5 @@
 /** Canonical GitHub repository URL for star / source links. */
-export const GITHUB_REPO_URL = 'https://github.com/akshatthakur22/MailMyCertficate';
+export const GITHUB_REPO_URL = 'https://github.com/akshatthakur22/MailMyCertificate';
 
 /** Minimum batch size before showing the star prompt (first-time generators). */
 export const GITHUB_STAR_PROMPT_MIN_CERTIFICATES = 20;

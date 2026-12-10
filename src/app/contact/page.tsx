@@ -42,7 +42,7 @@ export default function Contact() {
                         </div>
                         <div className="flex items-center gap-3">
                             <Link
-                                href="https://github.com/akshatthakur22/MailMyCertficate"
+                                href="https://github.com/akshatthakur22/MailMyCertificate"
                                 target="_blank"
                                 className="flex items-center gap-2 text-sm font-medium text-secondary hover:text-foreground transition-colors px-3 py-2 rounded-lg hover:bg-muted"
                             >
@@ -110,7 +110,7 @@ export default function Contact() {
                                         Best place for bug reports, feature ideas, or technical discussions.
                                     </p>
                                     <ContactChannelLink
-                                        href="https://github.com/akshatthakur22/MailMyCertficate/issues"
+                                        href="https://github.com/akshatthakur22/MailMyCertificate/issues"
                                         target="_blank"
                                         channel="github"
                                         className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-accent/80 transition-colors"
@@ -210,7 +210,7 @@ export default function Contact() {
                                     MailMyCertificate is open source. If you&apos;d like to contribute, improve performance, or help shape the project — contributions are always welcome.
                                 </p>
                                 <Link
-                                    href="https://github.com/akshatthakur22/MailMyCertficate"
+                                    href="https://github.com/akshatthakur22/MailMyCertificate"
                                     target="_blank"
                                     className="inline-flex items-center gap-3 px-6 py-3 bg-accent text-white rounded-xl font-semibold hover:bg-accent/90 transition-colors"
                                 >

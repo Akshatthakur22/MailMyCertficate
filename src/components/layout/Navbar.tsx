@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Github } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/Button';
 import { GITHUB_REPO_URL } from '@/config/github';
+import { TrackGitHubLink } from '@/components/analytics/TrackGitHubLink';
 import { BrandLogo } from '@/components/BrandLogo';
 
 /**
@@ -26,14 +27,15 @@ export function Navbar() {
             <Link href="/settings" className="hover:text-foreground transition-colors">Settings</Link>
           </div>
           <div className="flex items-center gap-3">
-            <Link
+            <TrackGitHubLink
               href={GITHUB_REPO_URL}
+              source="navbar"
               target="_blank"
               className="text-[13px] font-medium text-secondary hover:text-foreground transition-colors flex items-center gap-1.5"
             >
               <Github size={15} />
               <span className="hidden sm:inline">Star</span>
-            </Link>
+            </TrackGitHubLink>
             <Link
               href="/tool"
               className={buttonVariants({ variant: 'primary', size: 'sm' })}

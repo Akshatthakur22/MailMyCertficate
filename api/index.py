@@ -1,4 +1,5 @@
 import os
+import sys
 import json
 import importlib.util
 import base64
@@ -38,17 +39,22 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
-# ─── Site config ───────────────────────────────────────────────────────────────
-def _load_site_config():
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site_config.py")
-    spec = importlib.util.spec_from_file_location("site_config", path)
+# ─── Local modules ─────────────────────────────────────────────────────────────
+# On Vercel the api/ folder is not on sys.path, so a plain `import site_config`
+# or `import analytics_db` fails. Load sibling modules by file path instead and
+# register them in sys.modules so `from <name> import ...` also works.
+def _load_local_module(name: str):
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"{name}.py")
+    spec = importlib.util.spec_from_file_location(name, path)
     if spec is None or spec.loader is None:
-        raise ImportError(f"site_config.py not found at {path}")
+        raise ImportError(f"{name}.py not found at {path}")
     module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
     spec.loader.exec_module(module)
     return module
 
-_site_config = _load_site_config()
+# ─── Site config ───────────────────────────────────────────────────────────────
+_site_config = _load_local_module("site_config")
 get_app_url = _site_config.get_app_url
 get_allowed_origins = _site_config.get_allowed_origins
 get_oauth_redirect_uri = _site_config.get_oauth_redirect_uri
@@ -56,6 +62,7 @@ is_production = _site_config.is_production
 
 # ─── Analytics DB (graceful — never crashes the app) ───────────────────────────
 try:
+    _load_local_module("analytics_db")
     from analytics_db import (
         init_db, record_event, record_unique_visitor, upsert_session,
         get_overview, get_daily_trend, get_recent_events,
@@ -317,6 +324,7 @@ def require_admin(f):
 # ═══════════════════════════════════════════════════════════════════════════════
 
 @app.route('/api/admin/auth/login', methods=['POST'])
+@app.route('/admin/auth/login', methods=['POST'])
 def admin_login():
     """Server-side admin login. Returns session cookie on success."""
     import time
@@ -360,6 +368,7 @@ def admin_login():
 
 
 @app.route('/api/admin/auth/status', methods=['GET'])
+@app.route('/admin/auth/status', methods=['GET'])
 def admin_auth_status():
     """Check if the current session has admin access."""
     import time
@@ -381,6 +390,7 @@ def admin_auth_status():
 
 
 @app.route('/api/admin/auth/logout', methods=['POST'])
+@app.route('/admin/auth/logout', methods=['POST'])
 def admin_logout():
     session.pop('admin_authenticated', None)
     session.pop('admin_authenticated_at', None)
@@ -392,6 +402,7 @@ def admin_logout():
 # ═══════════════════════════════════════════════════════════════════════════════
 
 @app.route('/api/admin/overview', methods=['GET'])
+@app.route('/admin/overview', methods=['GET'])
 @require_admin
 def admin_overview():
     """
@@ -414,6 +425,7 @@ def admin_overview():
 
 
 @app.route('/api/admin/trends', methods=['GET'])
+@app.route('/admin/trends', methods=['GET'])
 @require_admin
 def admin_trends():
     """Daily trend data for charts. Query param: days = 7 | 30 | 90"""
@@ -426,6 +438,7 @@ def admin_trends():
 
 
 @app.route('/api/admin/events', methods=['GET'])
+@app.route('/admin/events', methods=['GET'])
 @require_admin
 def admin_events():
     """Recent events feed. Query param: limit (max 200)"""
@@ -439,6 +452,7 @@ def admin_events():
 
 
 @app.route('/api/admin/users', methods=['GET'])
+@app.route('/admin/users', methods=['GET'])
 @require_admin
 def admin_users():
     """User activity list (authenticated users only). Supports pagination."""
@@ -453,6 +467,7 @@ def admin_users():
 
 
 @app.route('/api/admin/users/<user_id>/journey', methods=['GET'])
+@app.route('/admin/users/<user_id>/journey', methods=['GET'])
 @require_admin
 def admin_user_journey(user_id: str):
     """Timeline of events for a specific user."""
@@ -461,6 +476,7 @@ def admin_user_journey(user_id: str):
 
 
 @app.route('/api/admin/health', methods=['GET'])
+@app.route('/admin/health', methods=['GET'])
 @require_admin
 def admin_health():
     """Analytics system health check."""

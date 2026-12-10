@@ -327,7 +327,7 @@ export default function CertifierComparisonPage() {
               Written and maintained by Akshat Thakur, who builds MailMyCertificate, so treat it as
               informed but not neutral. Claims about MailMyCertificate are verifiable in the{' '}
               <Link
-                href="https://github.com/akshatthakur22/MailMyCertficate"
+                href="https://github.com/akshatthakur22/MailMyCertificate"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent hover:underline"

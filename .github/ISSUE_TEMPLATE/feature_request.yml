@@ -1,0 +1,26 @@
+name: 💡 Feature request
+description: Suggest an idea or a use case we don't cover yet
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe your event or workflow and where MailMyCertificate falls short.
+      placeholder: We run a 600-person hackathon and need to send different certificates to winners and participants…
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would help?
+  - type: textarea
+    id: workaround
+    attributes:
+      label: How do you handle it today?
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd be interested in building this myself (we'll help you get started)

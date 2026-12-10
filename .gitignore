@@ -73,3 +73,6 @@ src/views/admin/
 src/components/admin/
 src/lib/analytics/localCollector.ts
 public/admin/
+
+# Private growth/launch drafts (not for the public repo)
+/.growth/

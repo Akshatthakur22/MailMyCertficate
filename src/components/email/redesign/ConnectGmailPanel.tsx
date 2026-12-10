@@ -212,7 +212,7 @@ export function ConnectGmailPanel({
             Contact Support
           </Link>
           <span className="text-border/50">•</span>
-          <a href="https://github.com/akshatthakur22/MailMyCertficate" target="_blank" rel="noopener noreferrer" className="text-secondary hover:text-foreground transition-colors underline flex items-center gap-1">
+          <a href="https://github.com/akshatthakur22/MailMyCertificate" target="_blank" rel="noopener noreferrer" className="text-secondary hover:text-foreground transition-colors underline flex items-center gap-1">
             <Github className="h-3 w-3" />
             GitHub
           </a>

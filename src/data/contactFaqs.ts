@@ -12,7 +12,7 @@ export const CONTACT_PAGE_FAQS = [
   {
     question: 'Where should I report a bug or request a feature?',
     answer:
-      'Open an issue on the GitHub repository at github.com/akshatthakur22/MailMyCertficate. Issues are public, searchable and get tracked properly, so they are far more effective than email for anything code-related.',
+      'Open an issue on the GitHub repository at github.com/akshatthakur22/MailMyCertificate. Issues are public, searchable and get tracked properly, so they are far more effective than email for anything code-related.',
   },
   {
     question: 'Can I contribute code to MailMyCertificate?',
